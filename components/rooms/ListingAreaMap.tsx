@@ -28,8 +28,15 @@ export default function ListingAreaMap({ area }: { area: string }) {
                     </a>
                 </>
             ) : (
-                <button type="button" onClick={() => setShowMap(true)} className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-6 font-bold text-[#bf0000] hover:bg-gray-100">
-                    周辺地図を表示
+                <button
+                    type="button"
+                    onClick={() => setShowMap(true)}
+                    style={{ backgroundImage: "url('/mapbottun_small.png')" }}
+                    className="group flex min-h-24 w-full items-center justify-center rounded-xl border border-gray-200 bg-gray-100 bg-cover bg-center bg-no-repeat px-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bf0000]"
+                >
+                    <span className="rounded-lg border border-gray-300 bg-white px-4 py-2 font-bold text-gray-900 group-hover:border-[#bf0000] group-hover:text-[#bf0000]">
+                        地図を見る
+                    </span>
                 </button>
             )}
         </section>

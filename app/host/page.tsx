@@ -172,6 +172,8 @@ function HostPageContent() {
         | { type: 'new', file: File, url: string };
 
     const [primaryAvailable, setPrimaryAvailable] = useState(true);
+    const [primaryRoomName, setPrimaryRoomName] = useState('');
+    const [primaryRoomDescription, setPrimaryRoomDescription] = useState('');
     const [additionalRooms, setAdditionalRooms] = useState<ListingRoom[]>([]);
     const [roomPhotos, setRoomPhotos] = useState<Partial<Record<string, File | string>>>({});
     const [images, setImages] = useState<ImageItem[]>([]);
@@ -215,7 +217,10 @@ function HostPageContent() {
 
             if (data) {
                 const rooms = readListingRooms(data.additional_rooms);
-                setPrimaryAvailable(rooms.find(room => room.id === primaryRoomId)?.available ?? true);
+                const primaryRoom = rooms.find(room => room.id === primaryRoomId);
+                setPrimaryAvailable(primaryRoom?.available ?? true);
+                setPrimaryRoomName(primaryRoom?.name ?? '');
+                setPrimaryRoomDescription(primaryRoom?.description ?? '');
                 setAdditionalRooms(rooms.filter(room => room.id !== primaryRoomId));
                 setRoomPhotos(Object.fromEntries(rooms.flatMap(room =>
                     typeof room.photo_url === 'string' &&
@@ -388,6 +393,9 @@ function HostPageContent() {
         />
     );
 
+    const primaryRoomTitle = primaryRoomName.trim() ||
+        (form.type === 'private' ? '個室' : form.type === 'semi' ? '半個室' : 'ドミトリー');
+
     const handleCheck = (e: React.FormEvent) => {
         e.preventDefault();
         if (readListingRooms(additionalRooms).length !== additionalRooms.length) {
@@ -440,14 +448,18 @@ function HostPageContent() {
 
             // --- AI Content Moderation Check ---
             try {
-                const textToCheck = `${form.title}\n${form.description}\n${additionalRooms.map(room => room.name).join('\n')}`;
-                const modResponse = await fetch('/api/moderation/check', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ text: textToCheck }),
-                });
-
-                if (modResponse.ok) {
+                const textToCheck = [
+                    form.title, form.description, primaryRoomTitle, primaryRoomDescription,
+                    ...additionalRooms.flatMap(room => [room.name, room.description]),
+                ].join('\n');
+                for (const text of textToCheck.match(/[\s\S]{1,10000}/gu) ?? []) {
+                    if (!text.trim()) continue;
+                    const modResponse = await fetch('/api/moderation/check', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text }),
+                    });
+                    if (!modResponse.ok) continue;
                     const modResult = await modResponse.json();
                     if (modResult.flagged) {
                         alert(`投稿内容に不適切な表現が含まれている可能性があります。\n(理由: ${modResult.categories.join(', ')})`);
@@ -461,8 +473,14 @@ function HostPageContent() {
             // -----------------------------------
 
             const roomsToSave: ListingRoom[] = [
-                { id: primaryRoomId, name: form.type === 'private' ? '個室' : form.type === 'semi' ? '半個室' : 'ドミトリー', rent: parseInt(form.rent), available: primaryAvailable },
-                ...additionalRooms.map(room => ({ ...room, name: room.name.trim() })),
+                {
+                    id: primaryRoomId,
+                    name: primaryRoomTitle,
+                    description: primaryRoomDescription.trim(),
+                    rent: parseInt(form.rent),
+                    available: primaryAvailable,
+                },
+                ...additionalRooms.map(room => ({ ...room, name: room.name.trim(), description: room.description?.trim() })),
             ];
             for (const room of roomsToSave) {
                 const photo = roomPhotos[room.id];
@@ -660,9 +678,13 @@ function HostPageContent() {
                     <h1 className="site-title mb-8 text-center">入力内容の確認</h1>
                     <section className="mb-6 rounded-xl border bg-white p-4">
                         <h2 className="mb-2 font-bold">部屋ごとの募集</h2>
-                        <p className="text-sm">1部屋目 · ¥{Number(form.rent).toLocaleString('ja-JP')}/月 · {primaryAvailable ? '募集中' : '募集終了'}{roomPhotos[primaryRoomId] && ' · 写真あり'}</p>
+                        <p className="text-sm">1部屋目 · {primaryRoomTitle} · ¥{Number(form.rent).toLocaleString('ja-JP')}/月 · {primaryAvailable ? '募集中' : '募集終了'}{roomPhotos[primaryRoomId] && ' · 写真あり'}</p>
+                        {primaryRoomDescription.trim() && <p className="mb-2 whitespace-pre-wrap break-words text-sm text-gray-600">{primaryRoomDescription.trim()}</p>}
                         {additionalRooms.map(room => (
-                            <p key={room.id} className="text-sm">{room.name} · ¥{room.rent.toLocaleString('ja-JP')}/月 · {room.available ? '募集中' : '募集終了'}{roomPhotos[room.id] && ' · 写真あり'}</p>
+                            <div key={room.id} className="mb-2">
+                                <p className="text-sm">{room.name} · ¥{room.rent.toLocaleString('ja-JP')}/月 · {room.available ? '募集中' : '募集終了'}{roomPhotos[room.id] && ' · 写真あり'}</p>
+                                {room.description?.trim() && <p className="whitespace-pre-wrap break-words text-sm text-gray-600">{room.description.trim()}</p>}
+                            </div>
                         ))}
                     </section>
 
@@ -798,11 +820,22 @@ function HostPageContent() {
                     <section className="site-card space-y-4 p-6">
                         <h2 className="section-title">部屋ごとの募集</h2>
                         <p className="text-sm text-gray-600">基本情報に入力した家賃と部屋タイプが1部屋目になります。</p>
-                        <label className="flex items-center gap-2 text-sm">
-                            <input type="checkbox" checked={primaryAvailable} onChange={e => setPrimaryAvailable(e.target.checked)} />
-                            1部屋目を募集中にする
-                        </label>
-                        {renderRoomPhoto(primaryRoomId, '1部屋目の写真')}
+                        <fieldset className="grid gap-3 rounded-lg border border-gray-200 p-4">
+                            <legend className="px-1 text-sm font-bold">1部屋目</legend>
+                            <label className="grid gap-1 text-sm">部屋名
+                                <input maxLength={80} value={primaryRoomName} placeholder={primaryRoomTitle} className="rounded border p-2"
+                                    onChange={event => setPrimaryRoomName(event.target.value)} />
+                            </label>
+                            <label className="grid gap-1 text-sm">部屋の説明（任意）
+                                <textarea rows={3} maxLength={1000} value={primaryRoomDescription} className="rounded border p-2"
+                                    onChange={event => setPrimaryRoomDescription(event.target.value)} />
+                            </label>
+                            <label className="flex items-center gap-2 text-sm">
+                                <input type="checkbox" checked={primaryAvailable} onChange={event => setPrimaryAvailable(event.target.checked)} />
+                                募集中
+                            </label>
+                            {renderRoomPhoto(primaryRoomId, '1部屋目の写真')}
+                        </fieldset>
                         {additionalRooms.map((room, index) => (
                             <fieldset key={room.id} className="grid gap-3 rounded-lg border border-gray-200 p-4 sm:grid-cols-2">
                                 <legend className="px-1 text-sm font-bold">{index + 2}部屋目</legend>
@@ -818,6 +851,13 @@ function HostPageContent() {
                                     <input type="checkbox" checked={room.available}
                                         onChange={e => setAdditionalRooms(rooms => rooms.map(item => item.id === room.id ? { ...item, available: e.target.checked } : item))} />
                                     募集中
+                                </label>
+                                <label className="grid gap-1 text-sm sm:col-span-2">部屋の説明（任意）
+                                    <textarea rows={3} maxLength={1000} value={room.description ?? ''} className="rounded border p-2"
+                                        onChange={event => {
+                                            const description = event.target.value;
+                                            setAdditionalRooms(rooms => rooms.map(item => item.id === room.id ? { ...item, description } : item));
+                                        }} />
                                 </label>
                                 <div className="sm:col-span-2">{renderRoomPhoto(room.id, `${index + 2}部屋目の写真`)}</div>
                                 <button type="button" className="justify-self-end text-sm text-[#bf0000]"

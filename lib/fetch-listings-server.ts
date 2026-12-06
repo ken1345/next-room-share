@@ -37,6 +37,7 @@ export type ListingRecord = {
     description?: string | null;
     equipment?: string[] | null;
     personal_equipment?: string[] | null;
+    additional_rooms?: unknown;
     station_name?: string | null;
     minutes_to_station?: number | null;
     address?: string | null;

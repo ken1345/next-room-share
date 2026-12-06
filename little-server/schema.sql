@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS listings (
     images JSON,
     equipment JSON,
     personal_equipment JSON,
+    additional_rooms JSON,
     created_at DATETIME(6) NOT NULL,
     updated_at DATETIME(6),
     INDEX listings_public_updated (is_public, updated_at, id),

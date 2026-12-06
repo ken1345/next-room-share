@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     return {
         title: `${listing.title} | ルームシェアmikke`,
-        description: listing.description ? listing.description.substring(0, 120) : `${listing.address}のシェアハウス情報。`,
+        description: listing.description ? listing.description.substring(0, 120) : `${[listing.prefecture, listing.city].filter(Boolean).join(' ')}のシェアハウス情報。`,
         openGraph: {
             title: listing.title,
             description: listing.description ? listing.description.substring(0, 120) : undefined,
@@ -77,5 +77,5 @@ export default async function RoomPage({ params }: PageProps) {
 
     const host = listing.host_id ? await getHost(listing.host_id) : null;
 
-    return <RoomDetailClient property={listing} host={host} />;
+    return <RoomDetailClient property={{ ...listing, address: null, latitude: null, longitude: null }} host={host} />;
 }

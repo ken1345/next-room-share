@@ -22,6 +22,9 @@ function listingResponse(array $listing, bool $ownerView, string $mediaFolder): 
     foreach (['amenities', 'equipment', 'personal_equipment', 'images'] as $field) {
         $listing[$field] = $listing[$field] === null ? null : json_decode($listing[$field], true, 512, JSON_THROW_ON_ERROR);
     }
+    if (isset($listing['additional_rooms'])) {
+        $listing['additional_rooms'] = json_decode($listing['additional_rooms'], true, 512, JSON_THROW_ON_ERROR);
+    }
     if (!$ownerView) {
         $listing['images'] = array_values(array_filter(
             $listing['images'] ?? [],
@@ -70,6 +73,22 @@ function listingValues(array $input): array
                 }
                 $value = json_encode($value, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
             }
+        } elseif ($field === 'additional_rooms') {
+            if (!is_array($value) || !array_is_list($value) || count($value) > 21) {
+                respond(400, ['error' => 'Invalid additional rooms']);
+            }
+            $rooms = [];
+            foreach ($value as $room) {
+                if (!is_array($room) || !validId($room['id'] ?? null)
+                    || isset($rooms[$room['id']])
+                    || !is_string($room['name'] ?? null) || trim($room['name']) === '' || mb_strlen($room['name']) > 80
+                    || !is_int($room['rent'] ?? null) || $room['rent'] < 0 || $room['rent'] > 2147483647
+                    || !is_bool($room['available'] ?? null)) {
+                    respond(400, ['error' => 'Invalid additional room']);
+                }
+                $rooms[$room['id']] = array_intersect_key($room, array_flip(['id', 'name', 'rent', 'available']));
+            }
+            $value = json_encode(array_values($rooms), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         } elseif ($field === 'price' || $field === 'minutes_to_station') {
             if (!(is_int($value) && $value >= 0 && $value <= 2147483647)
                 && !($value === null && $field === 'minutes_to_station')) {

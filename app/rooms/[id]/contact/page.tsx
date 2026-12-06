@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
+import { publicListingRooms } from '@/lib/listing-rooms';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { ensureLittleServerListingReference, requestLittleServerListings, useLittleServerListings } from '@/lib/little-server-listings-client';
@@ -11,6 +12,7 @@ export default function ContactPage() {
     const router = useRouter();
     const id = params.id as string;
 
+    const [requestedRoom, setRequestedRoom] = useState<string | null>(null);
     const [property, setProperty] = useState<any>(null);
     const [user, setUser] = useState<any>(null);
     const [loading, setLoading] = useState(true);
@@ -31,11 +33,13 @@ export default function ContactPage() {
 
     useEffect(() => {
         const fetchData = async () => {
+            const roomId = new URLSearchParams(window.location.search).get('room');
+            setRequestedRoom(roomId);
             // 1. Get User
             const { data: { session } } = await supabase.auth.getSession();
             if (!session) {
                 // Should be redirected by previous page but just in case
-                router.push(`/login?redirect=/rooms/${id}/contact`);
+                router.push(`/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`);
                 return;
             }
             setUser(session.user);
@@ -79,14 +83,21 @@ export default function ContactPage() {
         fetchData();
     }, [id, router]);
 
+    const availableRooms = property ? publicListingRooms(property).filter(room => room.available) : [];
+    const selectedRoom = requestedRoom ? availableRooms.find(room => room.id === requestedRoom) : availableRooms[0];
+    const message = selectedRoom ? `お問い合わせの部屋：${selectedRoom.name}（¥${selectedRoom.rent.toLocaleString('ja-JP')}/月）\n\n${form.message}` : form.message;
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!user) {
             alert("お問い合わせにはログインが必要です。");
-            router.push(`/login?redirect=/rooms/${id}/contact`);
+            router.push(`/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`);
             return;
         }
-        if (!property) return;
+        if (!property || !selectedRoom) {
+            alert('この部屋の募集は終了しています。');
+            return;
+        }
 
         setSubmitting(true);
 
@@ -95,7 +106,7 @@ export default function ContactPage() {
             const modResponse = await fetch('/api/moderation/check', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ text: form.message }),
+                body: JSON.stringify({ text: message }),
             });
 
             if (modResponse.ok) {
@@ -159,7 +170,7 @@ export default function ContactPage() {
 入居予定: ${form.duration}
 希望日: ${form.moveInDate || '未定'}
 
-${form.message}
+${message}
                     `.trim()
                 });
 
@@ -179,7 +190,7 @@ ${form.message}
 入居予定: ${form.duration}
 希望日: ${form.moveInDate || '未定'}
 
-${form.message}
+${message}
             `.trim();
 
             if (token) {
@@ -268,8 +279,9 @@ ${form.message}
                     </div>
                     <div>
                         <h2 className="font-bold text-gray-800 text-sm md:text-base mb-2 line-clamp-2">{property.title}</h2>
-                        <div className="text-xs text-gray-500 font-bold mb-1">{property.address || property.location}</div>
-                        <div className="text-xl font-bold text-[#bf0000]">¥{(Number(property.price) / 10000).toFixed(1)}万 <span className="text-xs text-gray-500 font-normal">/ 月</span></div>
+                        <p className="text-sm font-bold text-gray-700">{selectedRoom ? `対象の部屋：${selectedRoom.name}` : 'この部屋の募集は終了しています'}</p>
+                        <div className="text-xs text-gray-500 font-bold mb-1">{[property.prefecture, property.city].filter(Boolean).join(' ')}</div>
+                        <div className="text-xl font-bold text-[#bf0000]">{selectedRoom && <>¥{selectedRoom.rent.toLocaleString('ja-JP')} <span className="text-xs text-gray-500 font-normal">/ 月</span></>}</div>
                     </div>
                 </div>
 
@@ -426,7 +438,7 @@ ${form.message}
                     </div>
 
                     <div className="pt-4">
-                        <button type="submit" disabled={submitting} className="w-full bg-[#bf0000] text-white font-bold py-4 rounded-xl shadow-md hover:opacity-80 transition text-lg flex items-center justify-center gap-2 disabled:opacity-50">
+                        <button type="submit" disabled={submitting || !selectedRoom} className="w-full bg-[#bf0000] text-white font-bold py-4 rounded-xl shadow-md hover:opacity-80 transition text-lg flex items-center justify-center gap-2 disabled:opacity-50">
                             <MdEmail /> {submitting ? '送信中...' : '送信する'}
                         </button>
                     </div>

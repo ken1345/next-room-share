@@ -5,9 +5,9 @@ const editableColumns = new Set([
     'title', 'description', 'price', 'address', 'latitude', 'longitude',
     'prefecture', 'city', 'station_line', 'station_name', 'minutes_to_station',
     'room_type', 'gender_restriction', 'building_type', 'slug', 'slug_jp',
-    'amenities', 'equipment', 'personal_equipment', 'images', 'is_public',
+    'amenities', 'equipment', 'personal_equipment', 'images', 'is_public', 'additional_rooms',
 ]);
-const listingColumns = 'id, host_id, title, description, price, address, latitude, longitude, prefecture, city, station_line, station_name, minutes_to_station, room_type, gender_restriction, building_type, slug, slug_jp, amenities, equipment, personal_equipment, images, is_public, view_count, favorites_count, inquiry_count, created_at, updated_at';
+const listingColumns = 'id, host_id, title, description, price, address, latitude, longitude, prefecture, city, station_line, station_name, minutes_to_station, room_type, gender_restriction, building_type, slug, slug_jp, amenities, equipment, personal_equipment, images, is_public, additional_rooms, view_count, favorites_count, inquiry_count, created_at, updated_at';
 
 function reply(body: unknown, status = 200) {
     return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });

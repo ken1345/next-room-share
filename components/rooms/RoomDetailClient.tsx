@@ -1,9 +1,11 @@
 "use client";
 
 import Link from 'next/link';
-import { MdTrain, MdLocationOn, MdArrowBack, MdCheck, MdPerson, MdEmail, MdFavoriteBorder, MdFavorite, MdFlag, MdStar, MdStarBorder } from 'react-icons/md';
+import { MdTrain, MdLocationOn, MdArrowBack, MdCheck, MdPerson, MdFavoriteBorder, MdFavorite, MdFlag, MdStar, MdStarBorder } from 'react-icons/md';
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import ListingAreaMap from './ListingAreaMap';
+import { publicListingRooms } from '@/lib/listing-rooms';
 import ImageGallery from '@/components/ImageGallery';
 import { listingPhotosPending } from '@/lib/little-server-listing-photos';
 import { ensureLittleServerListingReference, useLittleServerListings } from '@/lib/little-server-listings-client';
@@ -106,6 +108,12 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
     const amenities = property.amenities || [];
     const equipment = property.equipment || [];
     const images = property.images || [];
+    const rooms = publicListingRooms(property);
+    const availableRooms = rooms.filter(room => room.available);
+    const lowestRent = availableRooms.length ? Math.min(...availableRooms.map(room => room.rent)) : null;
+    const area = [property.prefecture, property.city].filter(Boolean).join(' ');
+    const mapArea = property.city ? area : [property.prefecture, property.station_name].filter(Boolean).join(' ');
+    const rentLabel = lowestRent === null ? '募集終了' : `¥${lowestRent.toLocaleString('ja-JP')} / 月${availableRooms.length > 1 ? '〜' : ''}`;
     const stationLabel = property.station_name
         ? `${property.station_name}${property.minutes_to_station != null ? ` ${property.minutes_to_station}分` : ''}`
         : '最寄駅未設定';
@@ -142,7 +150,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
 
                             <h1 className="text-2xl md:text-3xl font-bold text-gray-800 leading-tight mb-4">{property.title}</h1>
                             <div className="flex flex-wrap gap-4 text-sm font-bold text-gray-500">
-                                <span className="flex items-center gap-1"><MdLocationOn className="text-[#bf0000]" /> {property.address}</span>
+                                <span className="flex items-center gap-1"><MdLocationOn className="text-[#bf0000]" /> {area || 'エリア未設定'}</span>
                                 <span className="flex items-center gap-1"><MdTrain className="text-gray-400" /> {stationLabel}</span>
                                 <span className="flex items-center gap-1 bg-gray-100 px-2 rounded text-gray-600 border border-gray-200">{buildingTypeName}</span>
                                 {property.updated_at && (
@@ -153,8 +161,34 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                             </div>
                         </div>
 
+                        <nav aria-label="投稿内の移動" className="mb-6 flex flex-wrap gap-4 text-sm font-bold text-[#bf0000]">
+                            <a href="#rooms">部屋</a>
+                            <a href="#overview">紹介</a>
+                            {mapArea && <a href="#location">立地</a>}
+                        </nav>
+
+                        <section id="rooms" className="mb-8 scroll-mt-24 border-b pb-6">
+                            <h2 className="mb-4 text-xl font-bold text-gray-800">部屋ごとの募集</h2>
+                            <ul className="space-y-3">
+                                {rooms.map(room => (
+                                    <li key={room.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-gray-200 bg-white p-4">
+                                        <div className="min-w-0 flex-1">
+                                            <h3 className="break-words font-bold text-gray-900">{room.name}</h3>
+                                            <p className="text-sm text-gray-600">{room.available ? '募集中' : '募集終了'}</p>
+                                        </div>
+                                        <p className="whitespace-nowrap font-bold text-[#bf0000]">¥{room.rent.toLocaleString('ja-JP')}<span className="text-sm font-normal text-gray-600"> / 月</span></p>
+                                        {room.available && (
+                                            <Link href={`/rooms/${property.id}/contact?room=${room.id}`} className="rounded-lg border border-[#bf0000] px-3 py-2 text-sm font-bold text-[#bf0000] hover:bg-red-50">
+                                                この部屋に問い合わせる
+                                            </Link>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+
                         {/* Description */}
-                        <div className="mb-8 border-b pb-6">
+                        <div id="overview" className="mb-8 scroll-mt-24 border-b pb-6">
                             <h2 className="text-xl font-bold text-gray-800 mb-4">物件について</h2>
                             <p className="text-gray-600 leading-relaxed whitespace-pre-wrap">
                                 {property.description || '詳細な説明はまだありません。ホストに問い合わせてみましょう。'}
@@ -196,6 +230,8 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                                 {amenities.length === 0 && <div className="text-gray-400">登録された設備はありません</div>}
                             </div>
                         </div>
+
+                        <ListingAreaMap area={mapArea} />
 
                         {/* Host Info */}
                         <div className="mb-8 pb-6">
@@ -239,23 +275,12 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                     <aside className="w-full md:w-96 flex-shrink-0">
                         <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-200 md:sticky md:top-24">
                             <div className="flex items-end justify-center gap-1 mb-6 border-b border-gray-100 pb-4">
-                                <span className="text-3xl font-bold text-[#bf0000]">¥{property.price}</span>
-                                <span className="text-sm font-bold text-gray-500 mb-1"> / 月</span>
+                                <span className="text-3xl font-bold text-[#bf0000]">{rentLabel}</span>
                             </div>
 
-                            <button
-                                onClick={() => {
-                                    if (!user) {
-                                        alert("お問い合わせにはログインが必要です");
-                                        window.location.href = `/login?redirect=/rooms/${property.id}/contact`;
-                                    } else {
-                                        window.location.href = `/rooms/${property.id}/contact`;
-                                    }
-                                }}
-                                className="w-full bg-[#bf0000] text-white font-bold py-4 rounded-xl shadow-md hover:bg-[#990000] transition text-lg flex items-center justify-center gap-2 mb-3"
-                            >
-                                <MdEmail /> 空室確認・問い合わせ
-                            </button>
+                            <a href="#rooms" className="mb-3 flex w-full items-center justify-center rounded-xl bg-[#bf0000] py-4 font-bold text-white hover:bg-[#990000]">
+                                部屋を見る
+                            </a>
 
                             <div className="flex gap-2">
                                 <button
@@ -291,11 +316,11 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                 <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t p-4 px-6 flex items-center justify-between shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-50">
                     <div>
                         <span className="block text-xs font-bold text-gray-500">家賃</span>
-                        <span className="text-xl font-bold text-[#bf0000]">¥{property.price}</span>
+                        <span className="text-xl font-bold text-[#bf0000]">{rentLabel}</span>
                     </div>
-                    <Link href={`/rooms/${property.id}/contact`} className="bg-[#bf0000] text-white font-bold py-3 px-8 rounded-full shadow-md">
-                        問い合わせ
-                    </Link>
+                    <a href="#rooms" className="bg-[#bf0000] text-white font-bold py-3 px-8 rounded-full shadow-md">
+                        部屋を見る
+                    </a>
                 </div>
             </div>
         </div>

@@ -1,5 +1,6 @@
 
 "use client";
+import { primaryRoomId, readListingRooms, type ListingRoom } from '@/lib/listing-rooms';
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -133,6 +134,8 @@ function HostPageContent() {
         | { type: 'existing', url: string }
         | { type: 'new', file: File, url: string };
 
+    const [primaryAvailable, setPrimaryAvailable] = useState(true);
+    const [additionalRooms, setAdditionalRooms] = useState<ListingRoom[]>([]);
     const [images, setImages] = useState<ImageItem[]>([]);
     const [originalHostId, setOriginalHostId] = useState<string | null>(null);
     const [isDraggingFile, setIsDraggingFile] = useState(false);
@@ -173,6 +176,9 @@ function HostPageContent() {
                 .single();
 
             if (data) {
+                const rooms = readListingRooms(data.additional_rooms);
+                setPrimaryAvailable(rooms.find(room => room.id === primaryRoomId)?.available ?? true);
+                setAdditionalRooms(rooms.filter(room => room.id !== primaryRoomId));
                 setForm({
                     title: data.title,
                     description: data.description,
@@ -327,6 +333,10 @@ function HostPageContent() {
 
     const handleCheck = (e: React.FormEvent) => {
         e.preventDefault();
+        if (readListingRooms(additionalRooms).length !== additionalRooms.length) {
+            alert('部屋名と月額家賃を確認してください。');
+            return;
+        }
         window.scrollTo(0, 0);
         setStep('confirm');
     };
@@ -357,7 +367,7 @@ function HostPageContent() {
 
             // --- AI Content Moderation Check ---
             try {
-                const textToCheck = `${form.title}\n${form.description}`;
+                const textToCheck = `${form.title}\n${form.description}\n${additionalRooms.map(room => room.name).join('\n')}`;
                 const modResponse = await fetch('/api/moderation/check', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -438,6 +448,10 @@ function HostPageContent() {
                 amenities: form.amenities,
                 equipment: form.equipment,
                 personal_equipment: form.personalEquipment,
+                additional_rooms: [
+                    { id: primaryRoomId, name: form.type === 'private' ? '個室' : form.type === 'semi' ? '半個室' : 'ドミトリー', rent: parseInt(form.rent), available: primaryAvailable },
+                    ...additionalRooms.map(room => ({ ...room, name: room.name.trim() })),
+                ],
                 images: uploadedImageUrls,
             };
 
@@ -586,6 +600,13 @@ function HostPageContent() {
                     </div>
 
                     <h1 className="text-3xl font-bold text-gray-800 mb-8 text-center">入力内容の確認</h1>
+                    <section className="mb-6 rounded-xl border bg-white p-4">
+                        <h2 className="mb-2 font-bold">部屋ごとの募集</h2>
+                        <p className="text-sm">1部屋目 · ¥{Number(form.rent).toLocaleString('ja-JP')}/月 · {primaryAvailable ? '募集中' : '募集終了'}</p>
+                        {additionalRooms.map(room => (
+                            <p key={room.id} className="text-sm">{room.name} · ¥{room.rent.toLocaleString('ja-JP')}/月 · {room.available ? '募集中' : '募集終了'}</p>
+                        ))}
+                    </section>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {/* Preview Card */}
@@ -716,6 +737,38 @@ function HostPageContent() {
                 <p className="text-gray-500 mb-8">あなたの物件の魅力を伝えましょう。</p>
 
                 <form onSubmit={handleCheck} className="space-y-8">
+                    <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-6">
+                        <h2 className="text-lg font-bold">部屋ごとの募集</h2>
+                        <p className="text-sm text-gray-600">基本情報に入力した家賃と部屋タイプが1部屋目になります。</p>
+                        <label className="flex items-center gap-2 text-sm">
+                            <input type="checkbox" checked={primaryAvailable} onChange={e => setPrimaryAvailable(e.target.checked)} />
+                            1部屋目を募集中にする
+                        </label>
+                        {additionalRooms.map((room, index) => (
+                            <fieldset key={room.id} className="grid gap-3 rounded-lg border border-gray-200 p-4 sm:grid-cols-2">
+                                <legend className="px-1 text-sm font-bold">{index + 2}部屋目</legend>
+                                <label className="grid gap-1 text-sm">部屋名
+                                    <input required maxLength={80} value={room.name} className="rounded border p-2"
+                                        onChange={e => setAdditionalRooms(rooms => rooms.map(item => item.id === room.id ? { ...item, name: e.target.value } : item))} />
+                                </label>
+                                <label className="grid gap-1 text-sm">月額家賃（円）
+                                    <input required type="number" min={0} max={2147483647} value={Number.isNaN(room.rent) ? '' : room.rent} className="rounded border p-2"
+                                        onChange={e => setAdditionalRooms(rooms => rooms.map(item => item.id === room.id ? { ...item, rent: e.target.valueAsNumber } : item))} />
+                                </label>
+                                <label className="flex items-center gap-2 text-sm">
+                                    <input type="checkbox" checked={room.available}
+                                        onChange={e => setAdditionalRooms(rooms => rooms.map(item => item.id === room.id ? { ...item, available: e.target.checked } : item))} />
+                                    募集中
+                                </label>
+                                <button type="button" className="justify-self-end text-sm text-[#bf0000]"
+                                    onClick={() => setAdditionalRooms(rooms => rooms.filter(item => item.id !== room.id))}>削除</button>
+                            </fieldset>
+                        ))}
+                        <button type="button" disabled={additionalRooms.length >= 20} className="rounded-lg border px-4 py-2 font-bold text-[#bf0000] disabled:opacity-50"
+                            onClick={() => setAdditionalRooms(rooms => [...rooms, { id: crypto.randomUUID(), name: '', rent: NaN, available: true }])}>
+                            部屋を追加
+                        </button>
+                    </section>
 
                     {/* 基本情報 */}
                     <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">

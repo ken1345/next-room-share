@@ -171,14 +171,30 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                             <h2 className="section-title mb-5">部屋ごとの募集</h2>
                             <ul className="space-y-4">
                                 {rooms.map(room => (
-                                    <li key={room.id} className="site-card grid min-h-32 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 p-4 sm:p-5 xl:min-h-36 xl:grid-cols-[minmax(0,1fr)_auto_auto]">
+                                    <li key={room.id} className="site-card grid min-h-32 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 p-4 sm:gap-x-4 sm:p-5 xl:min-h-36 xl:grid-cols-[auto_minmax(0,1fr)_auto_auto]">
+                                        <img
+                                            src={typeof room.photo_url === 'string' && room.photo_url.startsWith('https://') ? room.photo_url : '/nophoto-text.webp'}
+                                            alt={typeof room.photo_url === 'string' && room.photo_url.startsWith('https://') ? room.name : '個室写真は準備中'}
+                                            className="aspect-[4/3] w-16 rounded-lg bg-gray-100 object-cover sm:w-28"
+                                            loading="lazy"
+                                            onError={event => {
+                                                const image = event.currentTarget;
+                                                if (image.getAttribute('src') !== '/nophoto-text.webp') {
+                                                    image.src = '/nophoto-text.webp';
+                                                    image.alt = '個室写真は準備中';
+                                                }
+                                            }}
+                                        />
                                         <div className="min-w-0">
                                             <h3 className="mb-2 break-words text-lg font-bold leading-snug text-foreground">{room.name}</h3>
+                                            {typeof room.description === 'string' && room.description.trim() && (
+                                                <p className="mb-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-gray-600">{room.description}</p>
+                                            )}
                                             <p className="inline-block rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">{room.available ? '募集中' : '募集終了'}</p>
                                         </div>
                                         <p className="whitespace-nowrap text-right text-lg font-bold tabular-nums text-foreground sm:text-xl">¥{room.rent.toLocaleString('ja-JP')}<span className="text-sm font-normal text-gray-600"> / 月</span></p>
                                         {room.available && (
-                                            <Link href={`/rooms/${property.id}/contact?room=${room.id}`} className="col-span-2 flex min-h-11 items-center justify-center rounded-lg border border-gray-400 px-3 py-2 text-center text-sm font-bold text-foreground transition hover:border-[#bf0000] hover:bg-red-50 hover:text-[#bf0000] xl:col-span-1">
+                                            <Link href={`/rooms/${property.id}/contact?room=${room.id}`} className="col-span-3 flex min-h-11 items-center justify-center rounded-lg border border-gray-400 px-3 py-2 text-center text-sm font-bold text-foreground transition hover:border-[#bf0000] hover:bg-red-50 hover:text-[#bf0000] xl:col-span-1">
                                                 この部屋に問い合わせる
                                             </Link>
                                         )}

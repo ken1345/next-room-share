@@ -3,6 +3,8 @@ export type ListingRoom = {
     name: string;
     rent: number;
     available: boolean;
+    photo_url?: string;
+    description?: string;
 };
 
 export const primaryRoomId = '00000000-0000-0000-0000-000000000000';

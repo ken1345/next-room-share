@@ -18,6 +18,43 @@ const REGION_DATA: { [key: string]: string } = REGION_MAPPING;
 const AREA_DATA: { [key: string]: { [key: string]: string[] } } = AREA_DATA_JSON;
 const UNIQUE_REGIONS = Array.from(new Set(Object.values(REGION_DATA)));
 
+function RoomPhotoInput({ label, photo, onChange }: {
+    label: string;
+    photo?: File | string;
+    onChange: (photo: File | undefined) => void;
+}) {
+    const [preview, setPreview] = useState<string>();
+
+    useEffect(() => {
+        if (!photo || typeof photo === 'string') {
+            setPreview(undefined);
+            return;
+        }
+        const url = URL.createObjectURL(photo);
+        setPreview(url);
+        return () => URL.revokeObjectURL(url);
+    }, [photo]);
+
+    const src = typeof photo === 'string' ? photo : preview;
+
+    return (
+        <div className="flex flex-wrap items-center gap-3">
+            {src && <img src={src} alt={label} className="size-20 rounded-lg object-cover" />}
+            <label className="grid gap-1 text-sm">
+                <span className="font-bold">{label}</span>
+                <input type="file" accept="image/*" className="max-w-full text-sm"
+                    onChange={event => {
+                        const file = event.currentTarget.files?.[0];
+                        if (file) onChange(file);
+                        event.currentTarget.value = '';
+                    }}
+                />
+            </label>
+            {photo && <button type="button" onClick={() => onChange(undefined)} className="text-sm font-bold text-[#bf0000]">写真を外す</button>}
+        </div>
+    );
+}
+
 function HostPageContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -136,6 +173,7 @@ function HostPageContent() {
 
     const [primaryAvailable, setPrimaryAvailable] = useState(true);
     const [additionalRooms, setAdditionalRooms] = useState<ListingRoom[]>([]);
+    const [roomPhotos, setRoomPhotos] = useState<Partial<Record<string, File | string>>>({});
     const [images, setImages] = useState<ImageItem[]>([]);
     const [originalHostId, setOriginalHostId] = useState<string | null>(null);
     const [isDraggingFile, setIsDraggingFile] = useState(false);
@@ -179,6 +217,11 @@ function HostPageContent() {
                 const rooms = readListingRooms(data.additional_rooms);
                 setPrimaryAvailable(rooms.find(room => room.id === primaryRoomId)?.available ?? true);
                 setAdditionalRooms(rooms.filter(room => room.id !== primaryRoomId));
+                setRoomPhotos(Object.fromEntries(rooms.flatMap(room =>
+                    typeof room.photo_url === 'string' &&
+                    (!useLittleServerListings || isLittleServerListingPhoto(room.photo_url))
+                        ? [[room.id, room.photo_url]] : []
+                )));
                 setForm({
                     title: data.title,
                     description: data.description,
@@ -208,21 +251,24 @@ function HostPageContent() {
     }, [editId]);
 
     // WebP Conversion Utility
-    const convertToWebP = async (file: File): Promise<File> => {
+    const convertToWebP = async (file: File, maxEdge = Infinity): Promise<File> => {
         return new Promise((resolve, reject) => {
             const img = new Image();
+            const source = URL.createObjectURL(file);
             img.onload = () => {
+                URL.revokeObjectURL(source);
                 const canvas = document.createElement('canvas');
-                canvas.width = img.width;
-                canvas.height = img.height;
+                const scale = Math.min(1, maxEdge / Math.max(img.naturalWidth, img.naturalHeight));
+                canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+                canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
                 const ctx = canvas.getContext('2d');
                 if (!ctx) {
                     reject(new Error('Canvas context not available'));
                     return;
                 }
-                ctx.drawImage(img, 0, 0);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                 canvas.toBlob((blob) => {
-                    if (blob) {
+                    if (blob?.type === 'image/webp') {
                         const newFile = new File([blob], file.name.replace(/\.[^/.]+$/, "") + ".webp", {
                             type: 'image/webp',
                             lastModified: Date.now(),
@@ -233,8 +279,11 @@ function HostPageContent() {
                     }
                 }, 'image/webp', 0.8); // Quality 0.8
             };
-            img.onerror = (err) => reject(err);
-            img.src = URL.createObjectURL(file);
+            img.onerror = () => {
+                URL.revokeObjectURL(source);
+                reject(new Error('Image decoding failed'));
+            };
+            img.src = source;
         });
     };
 
@@ -331,6 +380,14 @@ function HostPageContent() {
         });
     };
 
+    const renderRoomPhoto = (roomId: string, label: string) => (
+        <RoomPhotoInput
+            label={label}
+            photo={roomPhotos[roomId]}
+            onChange={photo => setRoomPhotos(current => ({ ...current, [roomId]: photo }))}
+        />
+    );
+
     const handleCheck = (e: React.FormEvent) => {
         e.preventDefault();
         if (readListingRooms(additionalRooms).length !== additionalRooms.length) {
@@ -339,6 +396,22 @@ function HostPageContent() {
         }
         window.scrollTo(0, 0);
         setStep('confirm');
+    };
+
+    const uploadListingPhoto = async (file: File, ownerId: string) => {
+        if (useLittleServerListings) {
+            const { url } = await requestLittleServerListings<{ url: string }>(
+                new URLSearchParams({ upload: '1' }), { method: 'POST', body: file },
+            );
+            return url;
+        }
+
+        const extension = file.name.split('.').pop() || 'webp';
+        const path = `listings/${ownerId}/${crypto.randomUUID()}.${extension}`;
+        const { error } = await supabase.storage.from('images').upload(path, file);
+        if (error) throw error;
+        const { data } = supabase.storage.from('images').getPublicUrl(path);
+        return data.publicUrl;
     };
 
     const handleFinalSubmit = async () => {
@@ -387,42 +460,30 @@ function HostPageContent() {
             }
             // -----------------------------------
 
-            // 1. Upload Images & Collect URLs in Order
-            const uploadedImageUrls: string[] = [];
-
-            for (const img of images) {
-                if (img.type === 'existing') {
-                    uploadedImageUrls.push(img.url);
-                } else {
-                    // Upload new file
-                    const file = img.file;
-                    if (useLittleServerListings) {
-                        const { url } = await requestLittleServerListings<{ url: string }>(
-                            new URLSearchParams({ upload: '1' }), { method: 'POST', body: file },
-                        );
-                        uploadedImageUrls.push(url);
-                        continue;
-                    }
-                    const fileExt = file.name.split('.').pop() || 'webp';
-                    const randomId = Math.random().toString(36).substring(2, 12);
-                    const safeFileName = `${Date.now()}_${randomId}.${fileExt}`;
-                    const filePath = `listings/${user.id}/${safeFileName}`;
-
-                    const { error: uploadError } = await supabase.storage
-                        .from('images')
-                        .upload(filePath, file);
-
-                    if (uploadError) throw uploadError;
-
-                    const { data: { publicUrl } } = supabase.storage
-                        .from('images')
-                        .getPublicUrl(filePath);
-
-                    uploadedImageUrls.push(publicUrl);
+            const roomsToSave: ListingRoom[] = [
+                { id: primaryRoomId, name: form.type === 'private' ? '個室' : form.type === 'semi' ? '半個室' : 'ドミトリー', rent: parseInt(form.rent), available: primaryAvailable },
+                ...additionalRooms.map(room => ({ ...room, name: room.name.trim() })),
+            ];
+            for (const room of roomsToSave) {
+                const photo = roomPhotos[room.id];
+                delete room.photo_url;
+                if (typeof photo === 'string') {
+                    room.photo_url = photo;
+                } else if (photo) {
+                    const webp = await convertToWebP(photo, 1600).catch(() => {
+                        throw new Error(`「${room.name}」の写真をWebPに変換できませんでした。別の画像を選んでください。`);
+                    });
+                    const url = await uploadListingPhoto(webp, user.id);
+                    room.photo_url = url;
+                    setRoomPhotos(current => ({ ...current, [room.id]: url }));
                 }
             }
 
-            // 2. Insert or Update Listing
+            const uploadedImageUrls: string[] = [];
+            for (const img of images) {
+                uploadedImageUrls.push(img.type === 'existing' ? img.url : await uploadListingPhoto(img.file, user.id));
+            }
+
             const payload = {
                 title: form.title,
                 description: form.description,
@@ -448,10 +509,7 @@ function HostPageContent() {
                 amenities: form.amenities,
                 equipment: form.equipment,
                 personal_equipment: form.personalEquipment,
-                additional_rooms: [
-                    { id: primaryRoomId, name: form.type === 'private' ? '個室' : form.type === 'semi' ? '半個室' : 'ドミトリー', rent: parseInt(form.rent), available: primaryAvailable },
-                    ...additionalRooms.map(room => ({ ...room, name: room.name.trim() })),
-                ],
+                additional_rooms: roomsToSave,
                 images: uploadedImageUrls,
             };
 
@@ -602,9 +660,9 @@ function HostPageContent() {
                     <h1 className="site-title mb-8 text-center">入力内容の確認</h1>
                     <section className="mb-6 rounded-xl border bg-white p-4">
                         <h2 className="mb-2 font-bold">部屋ごとの募集</h2>
-                        <p className="text-sm">1部屋目 · ¥{Number(form.rent).toLocaleString('ja-JP')}/月 · {primaryAvailable ? '募集中' : '募集終了'}</p>
+                        <p className="text-sm">1部屋目 · ¥{Number(form.rent).toLocaleString('ja-JP')}/月 · {primaryAvailable ? '募集中' : '募集終了'}{roomPhotos[primaryRoomId] && ' · 写真あり'}</p>
                         {additionalRooms.map(room => (
-                            <p key={room.id} className="text-sm">{room.name} · ¥{room.rent.toLocaleString('ja-JP')}/月 · {room.available ? '募集中' : '募集終了'}</p>
+                            <p key={room.id} className="text-sm">{room.name} · ¥{room.rent.toLocaleString('ja-JP')}/月 · {room.available ? '募集中' : '募集終了'}{roomPhotos[room.id] && ' · 写真あり'}</p>
                         ))}
                     </section>
 
@@ -744,6 +802,7 @@ function HostPageContent() {
                             <input type="checkbox" checked={primaryAvailable} onChange={e => setPrimaryAvailable(e.target.checked)} />
                             1部屋目を募集中にする
                         </label>
+                        {renderRoomPhoto(primaryRoomId, '1部屋目の写真')}
                         {additionalRooms.map((room, index) => (
                             <fieldset key={room.id} className="grid gap-3 rounded-lg border border-gray-200 p-4 sm:grid-cols-2">
                                 <legend className="px-1 text-sm font-bold">{index + 2}部屋目</legend>
@@ -760,8 +819,12 @@ function HostPageContent() {
                                         onChange={e => setAdditionalRooms(rooms => rooms.map(item => item.id === room.id ? { ...item, available: e.target.checked } : item))} />
                                     募集中
                                 </label>
+                                <div className="sm:col-span-2">{renderRoomPhoto(room.id, `${index + 2}部屋目の写真`)}</div>
                                 <button type="button" className="justify-self-end text-sm text-[#bf0000]"
-                                    onClick={() => setAdditionalRooms(rooms => rooms.filter(item => item.id !== room.id))}>削除</button>
+                                    onClick={() => {
+                                        setAdditionalRooms(rooms => rooms.filter(item => item.id !== room.id));
+                                        setRoomPhotos(current => ({ ...current, [room.id]: undefined }));
+                                    }}>削除</button>
                             </fieldset>
                         ))}
                         <button type="button" disabled={additionalRooms.length >= 20} className="rounded-lg border px-4 py-2 font-bold text-[#bf0000] disabled:opacity-50"

@@ -43,7 +43,7 @@ function listingResponse(array $listing, bool $ownerView, string $mediaFolder): 
     return $listing;
 }
 
-function listingValues(array $input): array
+function listingValues(array $input, string $mediaFolder): array
 {
     $textLimits = [
         'title' => 300, 'description' => 20000, 'address' => 500,
@@ -86,7 +86,14 @@ function listingValues(array $input): array
                     || !is_bool($room['available'] ?? null)) {
                     respond(400, ['error' => 'Invalid additional room']);
                 }
-                $rooms[$room['id']] = array_intersect_key($room, array_flip(['id', 'name', 'rent', 'available']));
+                if (isset($room['photo_url']) && (!is_string($room['photo_url'])
+                    || preg_match('~^https://dfofox\.lsv\.jp/' . preg_quote($mediaFolder, '~') . '/[a-f0-9]{48}\.webp$~D', $room['photo_url']) !== 1)) {
+                    respond(400, ['error' => 'Invalid additional room photo']);
+                }
+                if (isset($room['description']) && (!is_string($room['description']) || mb_strlen($room['description']) > 2000)) {
+                    respond(400, ['error' => 'Invalid additional room description']);
+                }
+                $rooms[$room['id']] = array_intersect_key($room, array_flip(['id', 'name', 'rent', 'available', 'photo_url', 'description']));
             }
             $value = json_encode(array_values($rooms), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         } elseif ($field === 'price' || $field === 'minutes_to_station') {
@@ -258,7 +265,7 @@ try {
     if (!is_array($input) || $input === [] || array_is_list($input)) {
         respond(400, ['error' => 'Invalid listing data']);
     }
-    $values = listingValues($input);
+    $values = listingValues($input, $mediaFolder);
 
     if ($method === 'POST') {
         if (!isset($values['title'], $values['price'])) {

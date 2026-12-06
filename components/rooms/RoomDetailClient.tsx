@@ -175,7 +175,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                                         <img
                                             src={typeof room.photo_url === 'string' && room.photo_url.startsWith('https://') ? room.photo_url : '/nophoto-text.webp'}
                                             alt={typeof room.photo_url === 'string' && room.photo_url.startsWith('https://') ? room.name : '個室写真は準備中'}
-                                            className="aspect-[4/3] w-16 rounded-lg bg-gray-100 object-cover sm:w-28"
+                                            className="aspect-square w-20 rounded-xl bg-gray-100 object-cover sm:w-36 xl:w-40 [&[src='/nophoto-text.webp']]:object-contain"
                                             loading="lazy"
                                             onError={event => {
                                                 const image = event.currentTarget;

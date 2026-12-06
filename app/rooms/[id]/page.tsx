@@ -66,7 +66,7 @@ export default async function RoomPage({ params }: PageProps) {
 
     if (!listing) {
         return (
-            <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
+            <div className="min-h-screen flex flex-col items-center justify-center bg-background">
                 <h1 className="text-2xl font-bold text-gray-800 mb-4">物件が見つかりませんでした</h1>
                 <Link href="/search" className="text-[#bf0000] font-bold hover:underline flex items-center gap-1">
                     <MdArrowBack /> 検索に戻る

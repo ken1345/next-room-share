@@ -31,7 +31,7 @@ export default function ForgotPasswordPage() {
 
     if (success) {
         return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center font-sans p-4">
+            <div className="min-h-screen bg-background flex items-center justify-center font-sans p-4">
                 <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center">
                     <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
                         <MdCheck className="text-3xl text-green-600" />
@@ -49,7 +49,7 @@ export default function ForgotPasswordPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center font-sans p-4">
+        <div className="min-h-screen bg-background flex items-center justify-center font-sans p-4">
             <div className="bg-white p-8 md:p-10 rounded-xl shadow-lg max-w-md w-full">
                 <Link href="/login" className="flex items-center gap-1 text-gray-400 hover:text-gray-600 mb-6 font-bold text-sm">
                     <MdArrowBack /> 戻る

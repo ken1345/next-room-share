@@ -68,7 +68,7 @@ export default function BlockedUsersPage() {
     if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             <header className="bg-white border-b px-4 py-4 flex items-center gap-4 shadow-sm sticky top-0 z-10">
                 <Link href="/account" className="text-gray-500 hover:text-gray-800">
                     <MdArrowBack size={24} />

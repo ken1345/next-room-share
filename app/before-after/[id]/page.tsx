@@ -55,10 +55,10 @@ export default function BeforeAfterDetailPage() {
         }
     };
 
-    if (loading) return <div className="min-h-screen bg-gray-50 flex items-center justify-center text-gray-500">読み込み中...</div>;
+    if (loading) return <div className="min-h-screen bg-background flex items-center justify-center text-gray-500">読み込み中...</div>;
 
     if (!post) return (
-        <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center text-gray-500">
+        <div className="min-h-screen bg-background flex flex-col items-center justify-center text-gray-500">
             <p className="mb-4">投稿が見つかりませんでした。</p>
             <Link href="/before-after" className="text-[#bf0000] font-bold hover:underline">一覧に戻る</Link>
         </div>
@@ -67,7 +67,7 @@ export default function BeforeAfterDetailPage() {
     const isAuthor = currentUser && post.user_id === currentUser.id;
 
     return (
-        <div className="min-h-screen bg-gray-50 py-12 font-sans">
+        <div className="min-h-screen bg-background py-12 font-sans">
             <div className="container mx-auto px-4 max-w-4xl">
                 {/* Nav */}
                 <div className="mb-6 flex justify-between items-center">

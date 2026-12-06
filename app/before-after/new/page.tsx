@@ -239,7 +239,7 @@ function BeforeAfterPostForm() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 py-12 font-sans">
+        <div className="min-h-screen bg-background py-12 font-sans">
             <div className="container mx-auto px-4 max-w-2xl">
                 <Link href="/before-after" className="inline-flex items-center gap-1 text-gray-500 hover:text-[#bf0000] font-bold mb-6">
                     <MdArrowBack /> 一覧に戻る

@@ -221,7 +221,7 @@ ${message}
 
     if (!property) {
         return (
-            <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
+            <div className="min-h-screen flex flex-col items-center justify-center bg-background">
                 <h1 className="text-2xl font-bold text-gray-800 mb-4">物件が見つかりませんでした</h1>
                 <Link href="/search" className="text-[#bf0000] font-bold hover:underline flex items-center gap-1">
                     <MdArrowBack /> 検索に戻る
@@ -232,7 +232,7 @@ ${message}
 
     if (isSubmitted) {
         return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4 font-sans">
+            <div className="min-h-screen bg-background flex items-center justify-center p-4 font-sans">
                 <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center">
                     <div className="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
                         <MdCheck size={40} />
@@ -256,20 +256,20 @@ ${message}
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             {/* Header */}
             <div className="bg-white border-b shadow-sm sticky top-0 z-40">
                 <div className="container mx-auto px-4 h-16 flex items-center">
                     <Link href={`/rooms/${id}`} className="text-gray-500 hover:text-gray-800 font-bold flex items-center gap-1">
                         <MdArrowBack /> 物件に戻る
                     </Link>
-                    <h1 className="text-lg font-bold text-gray-800 ml-4 flex-1 text-center pr-20">お問い合わせ</h1>
+                    <h1 className="section-title ml-4 flex-1 text-center pr-20">お問い合わせ</h1>
                 </div>
             </div>
 
             <div className="container mx-auto px-4 max-w-2xl py-8">
                 {/* Property Summary */}
-                <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex gap-4 mb-8">
+                <div className="site-card p-4 flex gap-4 mb-8">
                     <div className="w-24 h-24 bg-gray-200 rounded-lg flex-shrink-0 overflow-hidden">
                         {property.images && property.images[0] ? (
                             <img src={property.images[0]} className="w-full h-full object-cover" alt={property.title} />
@@ -286,7 +286,7 @@ ${message}
                 </div>
 
                 {/* Form */}
-                <form onSubmit={handleSubmit} className="bg-white p-6 md:p-8 rounded-xl border border-gray-200 shadow-sm space-y-6">
+                <form onSubmit={handleSubmit} className="site-card p-6 md:p-8 space-y-6">
                     <div>
                         <label className="block text-sm font-bold text-gray-700 mb-2">お名前 <span className="text-red-500">*</span></label>
                         <input

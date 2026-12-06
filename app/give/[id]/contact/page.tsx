@@ -142,7 +142,7 @@ export default function GiveContactPage() {
 
     if (isSubmitted) {
         return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4 font-sans">
+            <div className="min-h-screen bg-background flex items-center justify-center p-4 font-sans">
                 <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center">
                     <div className="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
                         <MdCheck size={40} />
@@ -158,7 +158,7 @@ export default function GiveContactPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             <div className="bg-white border-b sticky top-0 z-10">
                 <div className="container mx-auto px-4 h-16 flex items-center">
                     <Link href={`/give/${id}`} className="text-gray-500 hover:text-gray-800 font-bold flex items-center gap-1">

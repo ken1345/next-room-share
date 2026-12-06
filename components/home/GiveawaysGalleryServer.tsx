@@ -19,7 +19,7 @@ export default async function GiveawaysGalleryServer() {
     const items = giveaways || [];
 
     return (
-        <section className="bg-gray-50 py-12 border-t">
+        <section className="bg-background py-12 border-t">
             <div className="container mx-auto px-4">
                 <div className="flex justify-between items-end mb-6">
                     <SectionTitle title="新着のあげたい" subtitle="家具・家電をお得にゲット！最新の譲渡品" />
@@ -38,7 +38,7 @@ export default async function GiveawaysGalleryServer() {
                     ) : (
                         items.map((item) => (
                             <Link key={item.id} href={`/give/${item.id}`} className="block group h-full">
-                                <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition h-full flex flex-col">
+                                <div className="site-card overflow-hidden hover:shadow-md transition h-full flex flex-col">
                                     <div className="h-48 bg-gray-200 relative">
                                         {item.image_url ? (
                                             <img src={item.image_url} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />

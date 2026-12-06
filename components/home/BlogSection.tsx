@@ -12,12 +12,12 @@ export default async function BlogSection() {
   }
 
   return (
-    <section className="bg-[#eaedf2] py-16 border-t border-[#dfe5ec]">
+    <section className="bg-background py-16 border-t border-[#dfe5ec]">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
           <div>
             <p className="text-xs font-bold tracking-[0.24em] text-[#4f7db3] mb-3">BLOG</p>
-            <h2 className="flex items-center gap-3 text-[1.8rem] font-bold text-[#24313d] mb-2">
+            <h2 className="flex items-center gap-3 section-title mb-2">
               <span className="inline-block h-7 w-1.5 rounded-full bg-[#4f7db3]"></span>
               ブログ
             </h2>
@@ -38,7 +38,7 @@ export default async function BlogSection() {
               href={`/blog/${post.slug}`}
               className="group block h-full"
             >
-              <article className="h-full overflow-hidden rounded-[26px] border border-[#dfe5ec] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08),0_12px_30px_-12px_rgba(96,120,148,0.28)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_6px_18px_rgba(0,0,0,0.10),0_18px_36px_-12px_rgba(96,120,148,0.35)]">
+              <article className="h-full overflow-hidden site-card transition duration-300 hover:-translate-y-1 hover:shadow-[0_6px_18px_rgba(0,0,0,0.10),0_18px_36px_-12px_rgba(96,120,148,0.35)]">
                 {post.eyecatchImage && (
                   <div className="relative h-36 w-full overflow-hidden border-b border-[#eef2f6] bg-[#eef4fa]">
                     <Image

@@ -132,7 +132,7 @@ export default function NewStoryPage() {
     if (!user) return null; // Will redirect
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             <div className="bg-white border-b border-gray-100 sticky top-0 z-10">
                 <div className="container mx-auto px-4 h-16 flex items-center">
                     <Link href="/stories" className="flex items-center gap-1 text-gray-500 hover:text-[#bf0000] font-bold text-sm transition">

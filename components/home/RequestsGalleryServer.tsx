@@ -38,7 +38,7 @@ export default async function RequestsGalleryServer() {
                     ) : (
                         items.map((req) => (
                             <Link key={req.id} href={`/request/${req.id}`} className="block group h-full">
-                                <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md hover:border-red-100 transition h-full flex flex-col relative">
+                                <div className="site-card p-5 hover:shadow-md hover:border-red-100 transition h-full flex flex-col relative">
                                     <div className="mb-3">
                                         <h3 className="font-bold text-gray-800 line-clamp-2 group-hover:text-[#bf0000] transition h-14">
                                             {req.title}

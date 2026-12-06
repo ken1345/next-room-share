@@ -128,7 +128,7 @@ export default function MessagesListPage() {
 
     if (threads.length === 0) {
         return (
-            <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4">
+            <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
                 <h2 className="text-xl font-bold text-gray-700 mb-4">メッセージはまだありません</h2>
                 <Link href="/search" className="text-[#bf0000] hover:underline">
                     部屋を探す
@@ -138,7 +138,7 @@ export default function MessagesListPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20">
+        <div className="min-h-screen bg-background pb-20">
             <div className="container mx-auto max-w-2xl px-4 py-8">
                 <h1 className="text-2xl font-bold mb-6 text-gray-900">メッセージ一覧</h1>
                 <div className="space-y-4">

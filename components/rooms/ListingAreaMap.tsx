@@ -8,7 +8,7 @@ export default function ListingAreaMap({ area }: { area: string }) {
 
     return (
         <section id="location" className="mb-8 scroll-mt-24 border-b pb-6">
-            <h2 className="mb-3 text-xl font-bold text-gray-800">立地</h2>
+            <h2 className="section-title mb-3">立地</h2>
             <p className="mb-4 text-sm text-gray-600">{area}周辺の地図です。</p>
             {showMap ? (
                 <>

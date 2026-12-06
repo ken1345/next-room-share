@@ -29,7 +29,7 @@ export default async function ListingGalleryServer() {
     const items = await readGallery();
 
     return (
-        <section className="bg-gray-50 py-12 border-t">
+        <section className="bg-background py-12 border-t">
             <div className="container mx-auto px-4">
                 <div className="flex justify-between items-end mb-6">
                     <SectionTitle title="新着のルームシェア" subtitle="本日公開！写真で選ぶ最新物件" />

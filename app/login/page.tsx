@@ -82,7 +82,7 @@ function LoginForm() {
 
 
     return (
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4 font-sans">
+        <div className="min-h-screen bg-background flex items-center justify-center p-4 font-sans">
             <div className="bg-white p-8 md:p-10 rounded-2xl shadow-xl w-full max-w-md border border-gray-100">
                 <div className="text-center mb-8">
                     <h1 className="text-2xl font-bold text-gray-800 mb-2">ログイン</h1>

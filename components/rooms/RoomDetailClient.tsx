@@ -128,27 +128,27 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
 
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-24 font-sans">
+        <div className="min-h-screen bg-background pb-24 font-sans">
             {/* Header (Back & Actions) */}
-            <div className="px-4 mt-6 container mx-auto max-w-5xl">
+            <div className="px-4 mt-6 container mx-auto max-w-6xl">
                 <Link href={backUrl} className="text-gray-500 hover:text-gray-800 font-bold flex items-center gap-1 text-sm w-fit transition">
                     <MdArrowBack /> 検索に戻る
                 </Link>
             </div>
 
-            <div className="container mx-auto max-w-5xl">
+            <div className="container mx-auto max-w-6xl">
                 {/* Hero Section (Boxed Layout) */}
                 <div className="mt-4 md:mt-6 mx-0 md:mx-4 lg:mx-0">
                     <ImageGallery images={images} title={property.title} emptyMessage={listingPhotosPending ? '写真は準備中です' : undefined} />
                 </div>
 
-                <div className="flex flex-col md:flex-row gap-8 mt-6 px-4 md:px-0">
+                <div className="flex flex-col gap-8 px-4 pt-6 lg:flex-row lg:gap-10">
                     {/* Main Content */}
                     <main className="flex-1 min-w-0">
                         {/* Title & Stats */}
                         <div className="mb-8 border-b pb-6">
 
-                            <h1 className="text-2xl md:text-3xl font-bold text-gray-800 leading-tight mb-4">{property.title}</h1>
+                            <h1 className="site-title mb-4">{property.title}</h1>
                             <div className="flex flex-wrap gap-4 text-sm font-bold text-gray-500">
                                 <span className="flex items-center gap-1"><MdLocationOn className="text-[#bf0000]" /> {area || 'エリア未設定'}</span>
                                 <span className="flex items-center gap-1"><MdTrain className="text-gray-400" /> {stationLabel}</span>
@@ -161,24 +161,24 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                             </div>
                         </div>
 
-                        <nav aria-label="投稿内の移動" className="mb-6 flex flex-wrap gap-4 text-sm font-bold text-[#bf0000]">
+                        <nav aria-label="投稿内の移動" className="mb-8 flex flex-wrap gap-x-6 gap-y-2 rounded-xl bg-gray-100 px-4 py-3 text-sm font-semibold text-foreground [&_a:hover]:underline">
                             <a href="#rooms">部屋</a>
                             <a href="#overview">紹介</a>
                             {mapArea && <a href="#location">立地</a>}
                         </nav>
 
                         <section id="rooms" className="mb-8 scroll-mt-24 border-b pb-6">
-                            <h2 className="mb-4 text-xl font-bold text-gray-800">部屋ごとの募集</h2>
-                            <ul className="space-y-3">
+                            <h2 className="section-title mb-5">部屋ごとの募集</h2>
+                            <ul className="space-y-4">
                                 {rooms.map(room => (
-                                    <li key={room.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-gray-200 bg-white p-4">
-                                        <div className="min-w-0 flex-1">
-                                            <h3 className="break-words font-bold text-gray-900">{room.name}</h3>
-                                            <p className="text-sm text-gray-600">{room.available ? '募集中' : '募集終了'}</p>
+                                    <li key={room.id} className="site-card grid min-h-32 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 p-4 sm:p-5 xl:min-h-36 xl:grid-cols-[minmax(0,1fr)_auto_auto]">
+                                        <div className="min-w-0">
+                                            <h3 className="mb-2 break-words text-lg font-bold leading-snug text-foreground">{room.name}</h3>
+                                            <p className="inline-block rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">{room.available ? '募集中' : '募集終了'}</p>
                                         </div>
-                                        <p className="whitespace-nowrap font-bold text-[#bf0000]">¥{room.rent.toLocaleString('ja-JP')}<span className="text-sm font-normal text-gray-600"> / 月</span></p>
+                                        <p className="whitespace-nowrap text-right text-lg font-bold tabular-nums text-foreground sm:text-xl">¥{room.rent.toLocaleString('ja-JP')}<span className="text-sm font-normal text-gray-600"> / 月</span></p>
                                         {room.available && (
-                                            <Link href={`/rooms/${property.id}/contact?room=${room.id}`} className="rounded-lg border border-[#bf0000] px-3 py-2 text-sm font-bold text-[#bf0000] hover:bg-red-50">
+                                            <Link href={`/rooms/${property.id}/contact?room=${room.id}`} className="col-span-2 flex min-h-11 items-center justify-center rounded-lg border border-gray-400 px-3 py-2 text-center text-sm font-bold text-foreground transition hover:border-[#bf0000] hover:bg-red-50 hover:text-[#bf0000] xl:col-span-1">
                                                 この部屋に問い合わせる
                                             </Link>
                                         )}
@@ -189,7 +189,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
 
                         {/* Description */}
                         <div id="overview" className="mb-8 scroll-mt-24 border-b pb-6">
-                            <h2 className="text-xl font-bold text-gray-800 mb-4">物件について</h2>
+                            <h2 className="section-title mb-5">物件について</h2>
                             <p className="text-gray-600 leading-relaxed whitespace-pre-wrap">
                                 {property.description || '詳細な説明はまだありません。ホストに問い合わせてみましょう。'}
                             </p>
@@ -197,7 +197,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
 
                         {/* Shared Facilities */}
                         <div className="mb-8 border-b pb-6">
-                            <h2 className="text-xl font-bold text-gray-800 mb-4">共用設備</h2>
+                            <h2 className="section-title mb-5">共用設備</h2>
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm font-bold text-gray-600">
                                 {equipment.map((item: string, i: number) => (
                                     <div key={i} className="flex items-center gap-2 bg-blue-50 text-blue-800 px-3 py-2 rounded-lg"><MdCheck className="text-blue-500" /> {item}</div>
@@ -208,7 +208,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
 
                         {/* Personal Equipment */}
                         <div className="mb-8 border-b pb-6">
-                            <h2 className="text-xl font-bold text-gray-800 mb-4">個室設備（部屋にあるもの）</h2>
+                            <h2 className="section-title mb-5">個室設備（部屋にあるもの）</h2>
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm font-bold text-gray-600">
                                 {property.personal_equipment && property.personal_equipment.length > 0 ? (
                                     property.personal_equipment.map((item: string, i: number) => (
@@ -222,7 +222,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
 
                         {/* Amenities / Features */}
                         <div className="mb-8 border-b pb-6">
-                            <h2 className="text-xl font-bold text-gray-800 mb-4">特徴・こだわり</h2>
+                            <h2 className="section-title mb-5">特徴・こだわり</h2>
                             <div className="grid grid-cols-2 gap-4 text-sm font-bold text-gray-600">
                                 {amenities.map((item: string, i: number) => (
                                     <div key={i} className="flex items-center gap-2"><MdCheck className="text-green-500" /> {item}</div>
@@ -235,8 +235,8 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
 
                         {/* Host Info */}
                         <div className="mb-8 pb-6">
-                            <h2 className="text-xl font-bold text-gray-800 mb-4">ホストについて</h2>
-                            <Link href={host?.id ? `/users/${host.id}?backUrl=/rooms/${property.id}` : '#'} className="block bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col md:flex-row items-center md:items-start gap-6 group">
+                            <h2 className="section-title mb-5">ホストについて</h2>
+                            <Link href={host?.id ? `/users/${host.id}?backUrl=/rooms/${property.id}` : '#'} className="site-card p-6 hover:shadow-md transition flex flex-col md:flex-row items-center md:items-start gap-6 group">
                                 <div className="flex flex-col items-center">
                                     <div className="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 overflow-hidden mb-2 group-hover:opacity-90 transition">
                                         {host?.photo_url ? (
@@ -272,8 +272,8 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                     </main>
 
                     {/* Sidebar (Sticky CTA) */}
-                    <aside className="w-full md:w-96 flex-shrink-0">
-                        <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-200 md:sticky md:top-24">
+                    <aside className="w-full shrink-0 lg:w-72">
+                        <div className="site-card p-5 lg:sticky lg:top-24">
                             <div className="flex items-end justify-center gap-1 mb-6 border-b border-gray-100 pb-4">
                                 <span className="text-3xl font-bold text-[#bf0000]">{rentLabel}</span>
                             </div>

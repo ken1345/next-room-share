@@ -20,7 +20,7 @@ export default async function GivePage({ searchParams }: { searchParams: { area?
     const { data: giveaways } = await query;
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             {/* Header */}
             <div className="bg-white border-b sticky top-0 z-10">
                 <div className="container mx-auto px-4 py-3 flex items-center justify-between">
@@ -28,7 +28,7 @@ export default async function GivePage({ searchParams }: { searchParams: { area?
                         <MdChevronLeft className="text-xl" /> トップ
                     </Link>
                     <div className="text-center">
-                        <h1 className="font-bold text-xl text-gray-800 flex items-center justify-center gap-2">
+                        <h1 className="section-title flex items-center justify-center gap-2">
                             <MdCardGiftcard className="text-[#bf0000]" /> あげたい
                         </h1>
                         <p className="text-xs text-gray-500 font-bold mt-1">不要になった家具や家電を、必要としている人に譲りましょう</p>
@@ -39,7 +39,7 @@ export default async function GivePage({ searchParams }: { searchParams: { area?
 
             <div className="container mx-auto px-4 py-8 max-w-4xl">
                 {/* Search & Post */}
-                <div className="mb-8 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <div className="mb-8 site-card p-4">
                     <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
                         <div className="w-full md:w-auto flex-1">
                             <SearchAreaFilter />
@@ -57,7 +57,7 @@ export default async function GivePage({ searchParams }: { searchParams: { area?
                     {giveaways && giveaways.length > 0 ? (
                         giveaways.map((item: any) => (
                             <Link key={item.id} href={`/give/${item.id}`} className="block">
-                                <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col md:flex-row hover:shadow-md transition">
+                                <div className="site-card overflow-hidden flex flex-col md:flex-row hover:shadow-md transition">
                                     {/* Image Section */}
                                     <div className="h-48 md:h-auto md:w-64 bg-gray-200 relative shrink-0">
                                         {item.image_url ? (

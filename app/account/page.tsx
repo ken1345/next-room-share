@@ -284,10 +284,10 @@ export default function AccountPage() {
     const photoURL = userData?.photo_url || user.user_metadata?.avatar_url || user.user_metadata?.picture;
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             <div className="bg-white border-b shadow-sm mb-6">
                 <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-                    <h1 className="text-xl font-bold text-gray-800">アカウント</h1>
+                    <h1 className="section-title">アカウント</h1>
                     <Link href="/settings" className="text-sm font-bold text-gray-500 hover:text-gray-800 transition">
                         設定
                     </Link>
@@ -296,7 +296,7 @@ export default function AccountPage() {
 
             <div className="container mx-auto px-4 max-w-2xl space-y-8">
                 {/* Profile Section */}
-                <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex items-center gap-6">
+                <section className="site-card p-6 flex items-center gap-6">
                     <div className="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 shrink-0 overflow-hidden">
                         {photoURL ? (
                             <img src={photoURL} alt={displayName} className="w-full h-full object-cover" />
@@ -305,7 +305,7 @@ export default function AccountPage() {
                         )}
                     </div>
                     <div className="flex-1">
-                        <h2 className="text-xl font-bold text-gray-800 mb-1">{displayName}</h2>
+                        <h2 className="section-title mb-1">{displayName}</h2>
                         <div className="flex items-center gap-2 text-gray-500 text-sm font-bold">
                             <MdEmail /> {email}
                         </div>
@@ -388,7 +388,7 @@ export default function AccountPage() {
                             ))}
                         </div>
                     ) : (
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden p-8 text-center text-gray-500">
+                        <div className="site-card overflow-hidden p-8 text-center text-gray-500">
                             <p>掲載中の物件はありません。</p>
                             <Link href="/host" className="inline-block mt-4 text-[#bf0000] font-bold hover:underline">
                                 物件を掲載する
@@ -403,7 +403,7 @@ export default function AccountPage() {
                     {myRequests.length > 0 ? (
                         <div className="space-y-4">
                             {myRequests.map((req) => (
-                                <div key={req.id} className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                                <div key={req.id} className="site-card p-4">
                                     <div className="mb-2">
                                         <h4 className="font-bold text-gray-800">{req.title}</h4>
                                         <p className="text-xs text-gray-500">{new Date(req.created_at).toLocaleDateString()}</p>
@@ -433,7 +433,7 @@ export default function AccountPage() {
                     {myGiveaways.length > 0 ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {myGiveaways.map((item) => (
-                                <div key={item.id} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+                                <div key={item.id} className="site-card overflow-hidden flex flex-col">
                                     <div className="h-32 bg-gray-200 relative">
                                         {item.image_url ? (
                                             <img src={item.image_url} className="w-full h-full object-cover" />
@@ -467,7 +467,7 @@ export default function AccountPage() {
                     {favorites.length > 0 ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {favorites.map((l) => (
-                                <div key={l.id} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                                <div key={l.id} className="site-card overflow-hidden">
                                     <div className="h-auto relative">
                                         <PhotoPropertyCard
                                             id={l.id}
@@ -489,7 +489,7 @@ export default function AccountPage() {
                             ))}
                         </div>
                     ) : (
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden p-8 text-center text-gray-500">
+                        <div className="site-card overflow-hidden p-8 text-center text-gray-500">
                             <p>ウォッチリストに登録された物件はありません。</p>
                         </div>
                     )}

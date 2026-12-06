@@ -123,7 +123,7 @@ export default function SettingsPage() {
     if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans text-gray-700">
+        <div className="min-h-screen bg-background pb-20 font-sans text-gray-700">
             {/* Header */}
             <div className="bg-white border-b shadow-sm sticky top-0 z-10">
                 <div className="container mx-auto px-4 h-16 flex items-center gap-4">

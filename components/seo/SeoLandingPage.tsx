@@ -26,7 +26,7 @@ export default function SeoLandingPage({ data }: SeoLandingPageProps) {
 
                     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
                         <div>
-                            <h1 className="text-3xl font-bold text-stone-900 md:text-4xl">{data.h1}</h1>
+                            <h1 className="site-title">{data.h1}</h1>
                             <div className="mt-4 space-y-3 text-base leading-7 text-stone-700">
                                 {data.intro.map((paragraph) => (
                                     <p key={paragraph}>{paragraph}</p>
@@ -54,7 +54,7 @@ export default function SeoLandingPage({ data }: SeoLandingPageProps) {
             <section className="mx-auto max-w-6xl px-4 py-10">
                 <div className="mb-6 flex items-end justify-between gap-4">
                     <div>
-                        <h2 className="text-2xl font-bold text-stone-900">物件一覧</h2>
+                        <h2 className="section-title">物件一覧</h2>
                         <p className="mt-2 text-sm text-stone-600">
                             固定URLのテーマに沿った募集を新着順で表示しています。
                         </p>
@@ -102,7 +102,7 @@ export default function SeoLandingPage({ data }: SeoLandingPageProps) {
             {data.relatedSections.length > 0 && (
                 <section className="border-y border-stone-200 bg-white">
                     <div className="mx-auto max-w-6xl px-4 py-10">
-                        <h2 className="text-2xl font-bold text-stone-900">関連ページ</h2>
+                        <h2 className="section-title">関連ページ</h2>
                         <div className="mt-6 grid gap-6 md:grid-cols-2">
                             {data.relatedSections.map((section) => (
                                 <div key={section.title} className="rounded-2xl border border-stone-200 bg-stone-50 p-5">
@@ -126,7 +126,7 @@ export default function SeoLandingPage({ data }: SeoLandingPageProps) {
             )}
 
             <section className="mx-auto max-w-6xl px-4 py-10">
-                <h2 className="text-2xl font-bold text-stone-900">よくある質問</h2>
+                <h2 className="section-title">よくある質問</h2>
                 <div className="mt-6 space-y-4">
                     {data.faqItems.map((item) => (
                         <details key={item.question} className="rounded-2xl border border-stone-200 bg-white p-5">

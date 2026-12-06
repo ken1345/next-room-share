@@ -48,9 +48,9 @@ export default function PhotoPropertyCard({ id, image, imageUrl, price, station,
     const isNew = createdAt ? (new Date().getTime() - new Date(createdAt).getTime()) < (2 * 24 * 60 * 60 * 1000) : false;
 
     const CardContent = (
-        <div className={`group cursor-pointer bg-white rounded-xl shadow-sm hover:shadow-xl transition overflow-hidden border border-gray-100 flex ${horizontal ? 'flex-row h-auto' : 'flex-col h-full'}`}>
+        <div className={`group cursor-pointer site-card overflow-hidden transition-colors hover:border-gray-400 flex ${horizontal ? 'min-h-36 flex-row' : 'flex-col h-full'}`}>
             {/* 写真エリア */}
-            <div className={`relative flex-shrink-0 ${horizontal ? 'w-48 h-48' : 'h-36 w-full'} ${image || 'bg-gray-100'} overflow-hidden`}>
+            <div className={`relative flex-shrink-0 ${horizontal ? 'w-28 self-stretch sm:w-48' : 'h-36 w-full'} ${image || 'bg-gray-100'} overflow-hidden`}>
                 {/* Background Image with Zoom Effect */}
                 {listingPhotosPending && !photo ? (
                     <div className="absolute inset-0 grid place-items-center bg-gray-100 px-4 text-center text-sm font-medium text-gray-600">
@@ -77,7 +77,7 @@ export default function PhotoPropertyCard({ id, image, imageUrl, price, station,
             </div>
 
             {/* 情報エリア */}
-            <div className="p-3 flex flex-col flex-grow relative">
+            <div className="relative flex min-w-0 flex-grow flex-col p-3 sm:p-4">
                 {/* Header Row: Badges and Stats (Horizontal Only) */}
                 <div className="flex justify-between items-start mb-1">
                     <div className="flex gap-1 flex-wrap">
@@ -122,7 +122,7 @@ export default function PhotoPropertyCard({ id, image, imageUrl, price, station,
                 </div>
 
                 {/* タイトル */}
-                <h3 className="font-bold text-gray-900 text-sm md:text-base leading-snug mb-1 group-hover:text-[#bf0000] transition line-clamp-1">
+                <h3 className="font-bold text-foreground text-base md:text-lg leading-snug mb-1 group-hover:text-[#bf0000] transition line-clamp-1">
                     {title}
                 </h3>
 

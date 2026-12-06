@@ -45,7 +45,7 @@ export default function ResetPasswordPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center font-sans p-4">
+        <div className="min-h-screen bg-background flex items-center justify-center font-sans p-4">
             <div className="bg-white p-8 md:p-10 rounded-xl shadow-lg max-w-md w-full">
                 <h1 className="text-2xl font-bold text-gray-800 mb-2">新しいパスワードの設定</h1>
                 <p className="text-gray-500 mb-8 text-sm">

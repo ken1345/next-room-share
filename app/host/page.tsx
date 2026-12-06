@@ -534,7 +534,7 @@ function HostPageContent() {
     // Completion View
     if (step === 'complete') {
         return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center font-sans">
+            <div className="min-h-screen bg-background flex items-center justify-center font-sans">
                 <div className="bg-white p-10 rounded-xl shadow-lg text-center max-w-md w-full">
                     <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
                         <MdCheck className="text-4xl text-green-600" />
@@ -563,10 +563,10 @@ function HostPageContent() {
     // Not Logged In View
     if (!user) {
         return (
-            <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center font-sans p-4">
+            <div className="min-h-screen bg-background flex flex-col items-center justify-center font-sans p-4">
                 <div className="bg-white p-8 md:p-12 rounded-2xl shadow-xl max-w-lg w-full text-center">
                     <MdHome className="text-6xl text-[#bf0000] mx-auto mb-4" />
-                    <h1 className="text-3xl font-bold text-gray-800 mb-2">ホストとして登録</h1>
+                    <h1 className="site-title mb-2">ホストとして登録</h1>
                     <p className="text-gray-500 mb-8">お部屋を貸し出すにはログインが必要です。<br />素敵なルームメイトを見つけましょう。</p>
 
                     <div className="space-y-4">
@@ -591,7 +591,7 @@ function HostPageContent() {
     // Confirmation View
     if (step === 'confirm') {
         return (
-            <div className="min-h-screen bg-gray-50 py-12 font-sans">
+            <div className="min-h-screen bg-background py-12 font-sans">
                 <div className="container mx-auto px-4 max-w-4xl">
                     <div className="mb-6">
                         <button onClick={handleBackToInput} className="text-gray-500 hover:text-gray-800 flex items-center gap-1 font-bold">
@@ -599,7 +599,7 @@ function HostPageContent() {
                         </button>
                     </div>
 
-                    <h1 className="text-3xl font-bold text-gray-800 mb-8 text-center">入力内容の確認</h1>
+                    <h1 className="site-title mb-8 text-center">入力内容の確認</h1>
                     <section className="mb-6 rounded-xl border bg-white p-4">
                         <h2 className="mb-2 font-bold">部屋ごとの募集</h2>
                         <p className="text-sm">1部屋目 · ¥{Number(form.rent).toLocaleString('ja-JP')}/月 · {primaryAvailable ? '募集中' : '募集終了'}</p>
@@ -633,7 +633,7 @@ function HostPageContent() {
                         {/* Data Summary */}
                         <div className="md:col-span-2 space-y-6">
                             <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
-                                <h2 className="text-xl font-bold text-gray-700 mb-6 flex items-center gap-2 pb-2 border-b">
+                                <h2 className="section-title mb-6 flex items-center gap-2 pb-2 border-b">
                                     <MdInfo className="text-gray-400" /> 登録情報
                                 </h2>
                                 <dl className="grid grid-cols-1 gap-y-4">
@@ -731,14 +731,14 @@ function HostPageContent() {
 
     // Logged In - Form View (Input)
     return (
-        <div className="min-h-screen bg-gray-50 py-12 font-sans">
+        <div className="min-h-screen bg-background py-12 font-sans">
             <div className="container mx-auto px-4 max-w-3xl">
-                <h1 className="text-3xl font-bold text-gray-800 mb-2">物件情報の入力</h1>
+                <h1 className="site-title mb-2">物件情報の入力</h1>
                 <p className="text-gray-500 mb-8">あなたの物件の魅力を伝えましょう。</p>
 
                 <form onSubmit={handleCheck} className="space-y-8">
-                    <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-6">
-                        <h2 className="text-lg font-bold">部屋ごとの募集</h2>
+                    <section className="site-card space-y-4 p-6">
+                        <h2 className="section-title">部屋ごとの募集</h2>
                         <p className="text-sm text-gray-600">基本情報に入力した家賃と部屋タイプが1部屋目になります。</p>
                         <label className="flex items-center gap-2 text-sm">
                             <input type="checkbox" checked={primaryAvailable} onChange={e => setPrimaryAvailable(e.target.checked)} />
@@ -771,8 +771,8 @@ function HostPageContent() {
                     </section>
 
                     {/* 基本情報 */}
-                    <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
-                        <h2 className="text-xl font-bold text-gray-700 mb-6 flex items-center gap-2 pb-2 border-b">
+                    <div className="site-card p-6 md:p-8">
+                        <h2 className="section-title mb-6 flex items-center gap-2 pb-2 border-b">
                             <MdHome className="text-gray-400" /> 基本情報 {editId && <span className="text-sm rounded-full bg-blue-100 text-blue-600 px-2 py-0.5 ml-auto">収集中...</span>}
                         </h2>
 
@@ -842,8 +842,8 @@ function HostPageContent() {
                     </div>
 
                     {/* アクセス・住所 */}
-                    <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
-                        <h2 className="text-xl font-bold text-gray-700 mb-6 flex items-center gap-2 pb-2 border-b">
+                    <div className="site-card p-6 md:p-8">
+                        <h2 className="section-title mb-6 flex items-center gap-2 pb-2 border-b">
                             <MdTrain className="text-gray-400" /> エリア・アクセス
                         </h2>
 
@@ -964,8 +964,8 @@ function HostPageContent() {
                     </div>
 
                     {/* 家賃 */}
-                    <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
-                        <h2 className="text-xl font-bold text-gray-700 mb-6 flex items-center gap-2 pb-2 border-b">
+                    <div className="site-card p-6 md:p-8">
+                        <h2 className="section-title mb-6 flex items-center gap-2 pb-2 border-b">
                             <MdAttachMoney className="text-gray-400" /> 家賃・条件
                         </h2>
 
@@ -1047,8 +1047,8 @@ function HostPageContent() {
                     </div>
 
                     {/* 写真 */}
-                    <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-100">
-                        <h2 className="text-xl font-bold text-gray-700 mb-6 flex items-center gap-2 pb-2 border-b">
+                    <div className="site-card p-6 md:p-8">
+                        <h2 className="section-title mb-6 flex items-center gap-2 pb-2 border-b">
                             <MdCloudUpload className="text-gray-400" /> 写真アップロード
                         </h2>
 

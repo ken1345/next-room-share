@@ -29,7 +29,7 @@ export default async function BeforeAfterGalleryServer() {
     const displayItems: any[] = items.length > 0 ? items : mockItems;
 
     return (
-        <section className="bg-gray-50 py-16 border-t font-sans">
+        <section className="bg-background py-16 border-t font-sans">
             <div className="container mx-auto px-4">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
                     <SectionTitle title="何でもビフォーアフター" subtitle="みんなのDIY・模様替えをチェック！" />
@@ -43,7 +43,7 @@ export default async function BeforeAfterGalleryServer() {
                 {/* ギャラリーグリッド：スマホ1列、PC2列 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {displayItems.map((item) => (
-                        <Link href={item.isMock ? '#' : `/before-after/${item.id}`} key={item.id} className={`bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition group block ${item.isMock ? 'cursor-default pointer-events-none' : 'cursor-pointer'}`}>
+                        <Link href={item.isMock ? '#' : `/before-after/${item.id}`} key={item.id} className={`site-card overflow-hidden hover:shadow-lg transition group block ${item.isMock ? 'cursor-default pointer-events-none' : 'cursor-pointer'}`}>
                             <div className="p-4 border-b border-gray-50 flex items-center justify-between">
                                 <h3 className="font-bold text-gray-800">{item.title}</h3>
                                 <span className="text-xs text-gray-400 font-bold">by {item.user?.display_name || 'User'}</span>

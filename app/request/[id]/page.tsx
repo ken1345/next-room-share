@@ -15,7 +15,7 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
 
     if (!req) {
         return (
-            <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
+            <div className="min-h-screen flex flex-col items-center justify-center bg-background">
                 <h1 className="text-2xl font-bold text-gray-800 mb-4">リクエストが見つかりませんでした</h1>
                 <Link href="/request" className="text-[#bf0000] font-bold hover:underline flex items-center gap-1">
                     <MdArrowBack /> 一覧に戻る
@@ -25,7 +25,7 @@ export default async function RequestDetailPage({ params }: { params: Promise<{ 
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             {/* Header */}
             <div className="bg-white border-b sticky top-0 z-10">
                 <div className="container mx-auto px-4 h-16 flex items-center">

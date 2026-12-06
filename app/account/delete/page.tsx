@@ -38,7 +38,7 @@ export default function DeleteAccountPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4 font-sans">
+        <div className="min-h-screen bg-background flex items-center justify-center p-4 font-sans">
             <div className="bg-white p-8 md:p-10 rounded-2xl shadow-xl w-full max-w-lg border border-red-100">
                 <div className="text-center mb-8">
                     <div className="w-16 h-16 bg-red-100 text-[#bf0000] rounded-full flex items-center justify-center mx-auto mb-4">

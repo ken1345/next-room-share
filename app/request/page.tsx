@@ -21,7 +21,7 @@ export default async function RequestPage({ searchParams }: { searchParams: { ar
     const { data: requests } = await query;
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             {/* Header */}
             <div className="bg-white border-b sticky top-0 z-10">
                 <div className="container mx-auto px-4 py-3 flex items-center justify-between">
@@ -29,7 +29,7 @@ export default async function RequestPage({ searchParams }: { searchParams: { ar
                         <MdChevronLeft className="text-xl" /> トップ
                     </Link>
                     <div className="text-center">
-                        <h1 className="font-bold text-xl text-gray-800 flex items-center justify-center gap-2">
+                        <h1 className="section-title flex items-center justify-center gap-2">
                             <MdPersonSearch className="text-[#bf0000]" /> 部屋を借りたい
                         </h1>
                         <p className="text-xs text-gray-500 font-bold mt-1">希望の条件を投稿して、ホストからのオファーを待ちましょう</p>
@@ -40,7 +40,7 @@ export default async function RequestPage({ searchParams }: { searchParams: { ar
 
             <div className="container mx-auto px-4 py-8 max-w-2xl">
                 {/* Search & Post */}
-                <div className="mb-8 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                <div className="mb-8 site-card p-4">
                     <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
                         <div className="w-full md:w-auto flex-1">
                             <SearchAreaFilter />
@@ -58,7 +58,7 @@ export default async function RequestPage({ searchParams }: { searchParams: { ar
                     {requests && requests.length > 0 ? (
                         requests.map((req: any) => (
                             <Link key={req.id} href={`/request/${req.id}`} className="block">
-                                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col gap-3 hover:border-red-100 transition">
+                                <div className="site-card p-6 flex flex-col gap-3 hover:border-red-100 transition">
                                     <div className="flex items-start justify-between">
                                         <h2 className="font-bold text-lg text-gray-800">{req.title}</h2>
                                         <span className="text-xs text-gray-400">

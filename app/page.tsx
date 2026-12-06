@@ -188,7 +188,7 @@ export default async function Home() {
           <div className="flex overflow-x-auto gap-6 pb-4 scrollbar-hide">
             {stories.map((story) => (
               <Link href={`/stories/${story.id}`} key={story.id} className="block group min-w-[300px] md:min-w-[350px]">
-                <article className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition h-full flex flex-col">
+                <article className="site-card overflow-hidden hover:border-gray-400 transition h-full flex flex-col">
                   {story.image.startsWith('bg-') ? (
                     <div className={`h-48 ${story.image} bg-cover bg-center`}></div>
                   ) : (

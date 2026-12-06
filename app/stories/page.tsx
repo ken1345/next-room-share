@@ -42,7 +42,7 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
     const stories = allStories.slice(startIndex, startIndex + itemsPerPage);
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             {/* Hero Section */}
             <section className="bg-gradient-to-r from-[#bf0000] to-orange-600 text-white py-20 px-4">
                 <div className="container mx-auto max-w-5xl text-center">
@@ -62,7 +62,7 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
                 <div className="grid grid-cols-1 gap-6">
                     {stories.map((story) => (
                         <Link href={`/stories/${story.id}`} key={story.id} className="block group">
-                            <article className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition h-full flex flex-col md:flex-row">
+                            <article className="site-card overflow-hidden hover:shadow-lg transition h-full flex flex-col md:flex-row">
                                 {story.image.startsWith('bg-') ? (
                                     <div className={`h-48 md:h-auto md:w-64 shrink-0 ${story.image} bg-cover bg-center`}></div>
                                 ) : (

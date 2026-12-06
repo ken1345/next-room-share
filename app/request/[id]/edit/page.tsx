@@ -103,7 +103,7 @@ export default function EditRequestPage() {
     if (loading) return <div className="p-8">Loading...</div>;
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             <div className="bg-white border-b sticky top-0 z-10">
                 <div className="container mx-auto px-4 h-16 flex items-center">
                     <Link href="/account" className="text-gray-500 hover:text-gray-800 font-bold flex items-center gap-1">

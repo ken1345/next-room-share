@@ -101,7 +101,7 @@ export default function ReportPage() {
 
     if (submitted) {
         return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+            <div className="min-h-screen bg-background flex items-center justify-center p-4">
                 <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center">
                     <MdCheckCircle size={60} className="text-green-500 mx-auto mb-4" />
                     <h1 className="text-2xl font-bold text-gray-800 mb-2">通報を受け付けました</h1>
@@ -117,7 +117,7 @@ export default function ReportPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 py-12 px-4 font-sans">
+        <div className="min-h-screen bg-background py-12 px-4 font-sans">
             <div className="max-w-xl mx-auto bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
                 <div className="bg-red-50 p-6 border-b border-red-100 flex items-center gap-3">
                     <MdFlag size={30} className="text-[#bf0000]" />

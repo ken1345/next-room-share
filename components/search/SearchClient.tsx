@@ -230,7 +230,7 @@ export default function SearchClient({ listings, totalCount }: SearchClientProps
     ]);
 
     return (
-        <div className="min-h-screen bg-gray-50 pb-20 font-sans">
+        <div className="min-h-screen bg-background pb-20 font-sans">
             {/* Header Search Bar (Not Sticky) */}
             <div className="bg-[#bf0000] p-4 text-white shadow-md">
                 <div className="container mx-auto max-w-lg">
@@ -287,7 +287,7 @@ export default function SearchClient({ listings, totalCount }: SearchClientProps
                     {/* Main Results */}
                     <main className="flex-1">
                         <div className="flex items-center justify-between mb-4">
-                            <h2 className="font-bold text-xl text-gray-800">
+                            <h2 className="section-title">
                                 {activeTab === 'area' ? 'エリアから探す' : '沿線・駅から探す'}
                             </h2>
                             <div className="flex items-center gap-2 text-sm text-gray-500">
@@ -323,7 +323,7 @@ export default function SearchClient({ listings, totalCount }: SearchClientProps
 
                         {/* Hierarchical Area Selector (Visible only when tab is 'area') */}
                         {activeTab === 'area' && (
-                            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+                            <div className="site-card mb-8 p-6">
                                 <div className="flex items-center justify-between mb-4 border-b pb-2">
                                     <h3 className="font-bold text-gray-700 flex items-center gap-2">
                                         <MdLocationOn className="text-[#bf0000]" />
@@ -408,7 +408,7 @@ export default function SearchClient({ listings, totalCount }: SearchClientProps
 
                         {/* Hierarchical Station Selector (Visible only when tab is 'station') */}
                         {activeTab === 'station' && (
-                            <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+                            <div className="site-card mb-8 p-6">
                                 <div className="flex items-center justify-between mb-4 border-b pb-2">
                                     <h3 className="font-bold text-gray-700 flex items-center gap-2">
                                         <MdTrain className="text-[#bf0000]" />

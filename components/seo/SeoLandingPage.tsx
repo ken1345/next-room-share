@@ -8,8 +8,8 @@ type SeoLandingPageProps = {
 
 export default function SeoLandingPage({ data }: SeoLandingPageProps) {
     return (
-        <div className="bg-[#fcfbf7]">
-            <section className="border-b border-stone-200 bg-white">
+        <div className="bg-background">
+            <section className="border-b border-gray-200 bg-white">
                 <div className="mx-auto max-w-6xl px-4 py-6">
                     <nav aria-label="Breadcrumb" className="mb-4 text-sm text-stone-500">
                         <ol className="flex flex-wrap items-center gap-2">
@@ -34,7 +34,7 @@ export default function SeoLandingPage({ data }: SeoLandingPageProps) {
                             </div>
                         </div>
 
-                        <aside className="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+                        <aside className="rounded-2xl border border-gray-200 bg-gray-50 p-5">
                             <p className="text-sm font-semibold text-stone-500">掲載件数</p>
                             <p className="mt-2 text-3xl font-bold text-stone-900">{data.totalCount}件</p>
                             <p className="mt-3 text-sm leading-6 text-stone-600">
@@ -100,12 +100,12 @@ export default function SeoLandingPage({ data }: SeoLandingPageProps) {
             </section>
 
             {data.relatedSections.length > 0 && (
-                <section className="border-y border-stone-200 bg-white">
+                <section className="border-y border-gray-200 bg-white">
                     <div className="mx-auto max-w-6xl px-4 py-10">
                         <h2 className="section-title">関連ページ</h2>
                         <div className="mt-6 grid gap-6 md:grid-cols-2">
                             {data.relatedSections.map((section) => (
-                                <div key={section.title} className="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+                                <div key={section.title} className="rounded-2xl border border-gray-200 bg-gray-50 p-5">
                                     <h3 className="text-lg font-semibold text-stone-900">{section.title}</h3>
                                     <div className="mt-4 flex flex-wrap gap-3">
                                         {section.links.map((link) => (
@@ -129,7 +129,7 @@ export default function SeoLandingPage({ data }: SeoLandingPageProps) {
                 <h2 className="section-title">よくある質問</h2>
                 <div className="mt-6 space-y-4">
                     {data.faqItems.map((item) => (
-                        <details key={item.question} className="rounded-2xl border border-stone-200 bg-white p-5">
+                        <details key={item.question} className="rounded-2xl border border-gray-200 bg-white p-5">
                             <summary className="cursor-pointer list-none text-base font-semibold text-stone-900">
                                 {item.question}
                             </summary>

@@ -15,7 +15,7 @@ export default function SimulatorPage() {
     const initialCost = rent * 3; // 敷金・礼金など概算
 
     return (
-        <div className="min-h-screen bg-[#fcfbf7] p-8">
+        <div className="min-h-screen bg-background p-8">
             <Link href="/" className="text-gray-500 hover:text-[#bf0000] flex items-center gap-1 font-bold mb-8">
                 <MdHome size={20} /> ホームに戻る
             </Link>

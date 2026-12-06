@@ -3,7 +3,7 @@ import { MdAddCircle, MdSearch, MdPeople, MdArrowForward } from 'react-icons/md'
 
 export default function SiteIntroduction() {
     return (
-        <section className="bg-white py-3 md:py-5 border-b border-red-100">
+        <section className="bg-white py-3 md:py-5 border-b">
             <div className="container mx-auto px-4">
                 <div className="max-w-5xl mx-auto text-center">
                     {/* Main Headline */}

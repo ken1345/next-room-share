@@ -130,7 +130,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
     return (
         <div className="min-h-screen bg-background pb-24 font-sans">
             {/* Header (Back & Actions) */}
-            <div className="px-4 mt-6 container mx-auto max-w-6xl">
+            <div className="px-4 pt-6 container mx-auto max-w-6xl">
                 <Link href={backUrl} className="text-gray-500 hover:text-gray-800 font-bold flex items-center gap-1 text-sm w-fit transition">
                     <MdArrowBack /> 検索に戻る
                 </Link>
@@ -146,7 +146,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                     {/* Main Content */}
                     <main className="flex-1 min-w-0">
                         {/* Title & Stats */}
-                        <div className="mb-8 border-b pb-6">
+                        <div className="mb-8 border-b border-gray-200 pb-6">
 
                             <h1 className="site-title mb-4">{property.title}</h1>
                             <div className="flex flex-wrap gap-4 text-sm font-bold text-gray-500">
@@ -167,7 +167,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                             {mapArea && <a href="#location">立地</a>}
                         </nav>
 
-                        <section id="rooms" className="mb-8 scroll-mt-24 border-b pb-6">
+                        <section id="rooms" className="mb-8 scroll-mt-24 border-b border-gray-200 pb-6">
                             <h2 className="section-title mb-5">部屋ごとの募集</h2>
                             <ul className="space-y-4">
                                 {rooms.map(room => (
@@ -188,7 +188,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                         </section>
 
                         {/* Description */}
-                        <div id="overview" className="mb-8 scroll-mt-24 border-b pb-6">
+                        <div id="overview" className="mb-8 scroll-mt-24 border-b border-gray-200 pb-6">
                             <h2 className="section-title mb-5">物件について</h2>
                             <p className="text-gray-600 leading-relaxed whitespace-pre-wrap">
                                 {property.description || '詳細な説明はまだありません。ホストに問い合わせてみましょう。'}
@@ -196,7 +196,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                         </div>
 
                         {/* Shared Facilities */}
-                        <div className="mb-8 border-b pb-6">
+                        <div className="mb-8 border-b border-gray-200 pb-6">
                             <h2 className="section-title mb-5">共用設備</h2>
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm font-bold text-gray-600">
                                 {equipment.map((item: string, i: number) => (
@@ -207,7 +207,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                         </div>
 
                         {/* Personal Equipment */}
-                        <div className="mb-8 border-b pb-6">
+                        <div className="mb-8 border-b border-gray-200 pb-6">
                             <h2 className="section-title mb-5">個室設備（部屋にあるもの）</h2>
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm font-bold text-gray-600">
                                 {property.personal_equipment && property.personal_equipment.length > 0 ? (
@@ -221,7 +221,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                         </div>
 
                         {/* Amenities / Features */}
-                        <div className="mb-8 border-b pb-6">
+                        <div className="mb-8 border-b border-gray-200 pb-6">
                             <h2 className="section-title mb-5">特徴・こだわり</h2>
                             <div className="grid grid-cols-2 gap-4 text-sm font-bold text-gray-600">
                                 {amenities.map((item: string, i: number) => (
@@ -313,7 +313,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                 </div>
 
                 {/* Mobile Bottom Action Bar */}
-                <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t p-4 px-6 flex items-center justify-between shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-50">
+                <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 px-6 flex items-center justify-between shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-50">
                     <div>
                         <span className="block text-xs font-bold text-gray-500">家賃</span>
                         <span className="text-xl font-bold text-[#bf0000]">{rentLabel}</span>

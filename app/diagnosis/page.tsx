@@ -167,7 +167,7 @@ export default function DiagnosisPage() {
     const days = Array.from({ length: 31 }, (_, i) => 1 + i);
 
     return (
-        <div className="min-h-screen bg-[#fcfbf7] flex flex-col items-center justify-center p-4">
+        <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
 
 
             <div className="max-w-xl w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 min-h-[500px] flex flex-col relative transition-all duration-500">

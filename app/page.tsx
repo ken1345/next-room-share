@@ -83,7 +83,7 @@ export default async function Home() {
       </section>
 
       {/* 2. Search Bar Area */}
-      <section className="bg-[#bf0000] py-4 shadow-md border-b-4 border-[#900000]">
+      <section className="bg-[#bf0000] py-4 border-b">
         <div className="container mx-auto px-4 flex justify-center gap-2 md:gap-6 text-sm md:text-base">
           <Link href="/search?tab=area">
             <SearchButton icon={<MdLocationOn />} text="エリアから" isOutline />

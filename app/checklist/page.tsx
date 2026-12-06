@@ -68,7 +68,7 @@ export default function ChecklistPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#fcfbf7] p-8">
+        <div className="min-h-screen bg-background p-8">
             <div className="max-w-4xl mx-auto">
                 <div className="flex justify-between items-center mb-8 no-print">
                     <Link href="/" className="text-gray-500 hover:text-[#bf0000] flex items-center gap-1 font-bold">

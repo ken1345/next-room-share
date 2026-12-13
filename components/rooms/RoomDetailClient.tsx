@@ -8,7 +8,6 @@ import ListingAreaMap from './ListingAreaMap';
 import { publicListingRooms } from '@/lib/listing-rooms';
 import { getGenderRestrictionLabel } from '@/lib/listing-gender';
 import ImageGallery from '@/components/ImageGallery';
-import { listingPhotosPending } from '@/lib/little-server-listing-photos';
 import { ensureLittleServerListingReference, useLittleServerListings } from '@/lib/little-server-listings-client';
 
 // Using functional component with props
@@ -142,7 +141,7 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
             <div className="container mx-auto max-w-6xl">
                 {/* Hero Section (Boxed Layout) */}
                 <div className="mt-4 md:mt-6 mx-0 md:mx-4 lg:mx-0">
-                    <ImageGallery images={images} title={property.title} emptyMessage={listingPhotosPending ? '写真は準備中です' : undefined} />
+                    <ImageGallery images={images} title={property.title} />
                 </div>
 
                 <div className="flex flex-col gap-8 px-4 pt-6 lg:flex-row lg:gap-10">

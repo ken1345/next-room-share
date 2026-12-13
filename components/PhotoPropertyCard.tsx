@@ -56,14 +56,10 @@ export default function PhotoPropertyCard({ id, image, imageUrl, price, station,
             {/* 写真エリア */}
             <div className={`relative flex-shrink-0 ${horizontal ? 'w-28 self-stretch sm:w-48' : 'h-36 w-full'} ${image || 'bg-gray-100'} overflow-hidden`}>
                 {/* Background Image with Zoom Effect */}
-                {listingPhotosPending && !photo ? (
-                    <div className="absolute inset-0 grid place-items-center bg-gray-100 px-4 text-center text-sm font-medium text-gray-600">
-                        写真は準備中です
-                    </div>
-                ) : <div
+                <div
                     className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-110"
                     style={{ backgroundImage: photo ? `url('${photo}')` : `url('/nophoto-text.webp')` }}
-                />}
+                />
 
                 {/* NEWバッジ */}
                 {isNew && (

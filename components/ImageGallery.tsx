@@ -5,10 +5,9 @@ import ImageViewer from './ImageViewer';
 interface ImageGalleryProps {
     images: string[];
     title?: string;
-    emptyMessage?: string;
 }
 
-export default function ImageGallery({ images, title, emptyMessage }: ImageGalleryProps) {
+export default function ImageGallery({ images, title }: ImageGalleryProps) {
     const [isViewerOpen, setIsViewerOpen] = useState(false);
     const [viewerIndex, setViewerIndex] = useState(0);
 
@@ -17,9 +16,7 @@ export default function ImageGallery({ images, title, emptyMessage }: ImageGalle
     if (!images || images.length === 0) {
         return (
             <div className="w-full h-[300px] bg-gray-100 rounded-2xl flex items-center justify-center text-gray-400 font-bold overflow-hidden">
-                {emptyMessage ? <p className="text-gray-600">{emptyMessage}</p> : (
-                    <img src="/nophoto-text.webp" alt="No Image" className="w-full h-full object-cover opacity-80" />
-                )}
+                <img src="/nophoto-text.webp" alt="物件写真は準備中です" className="w-full h-full object-cover opacity-80" />
             </div>
         );
     }

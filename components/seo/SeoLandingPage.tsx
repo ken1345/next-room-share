@@ -77,6 +77,7 @@ export default function SeoLandingPage({ data }: SeoLandingPageProps) {
                                     ? `${listing.station_name} ${listing.minutes_to_station ?? ''}分`
                                     : (listing.address ?? '')
                             }
+                            genderRestriction={listing.gender_restriction}
                             badges={[
                                 listing.room_type === 'private'
                                     ? '個室'

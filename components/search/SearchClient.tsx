@@ -548,6 +548,7 @@ export default function SearchClient({ listings, totalCount }: SearchClientProps
                                             equipment={p.equipment || []}
                                             personalEquipment={p.personal_equipment || []}
                                             station={p.station_name ? `${p.station_name} ${p.minutes_to_station}分` : p.address}
+                                            genderRestriction={p.gender_restriction}
                                             badges={[
                                                 p.room_type === 'private' ? '個室' : p.room_type === 'semi' ? '半個室' : 'ドミトリー',
                                                 ...(p.amenities || [])
@@ -575,6 +576,7 @@ export default function SearchClient({ listings, totalCount }: SearchClientProps
                                             equipment={p.equipment || []}
                                             personalEquipment={p.personal_equipment || []}
                                             station={p.station_name ? `${p.station_name} ${p.minutes_to_station}分` : p.address}
+                                            genderRestriction={p.gender_restriction}
                                             badges={[
                                                 p.room_type === 'private' ? '個室' : p.room_type === 'semi' ? '半個室' : 'ドミトリー',
                                                 ...(p.amenities || [])

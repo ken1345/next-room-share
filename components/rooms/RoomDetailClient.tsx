@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import ListingAreaMap from './ListingAreaMap';
 import { publicListingRooms } from '@/lib/listing-rooms';
+import { getGenderRestrictionLabel } from '@/lib/listing-gender';
 import ImageGallery from '@/components/ImageGallery';
 import { listingPhotosPending } from '@/lib/little-server-listing-photos';
 import { ensureLittleServerListingReference, useLittleServerListings } from '@/lib/little-server-listings-client';
@@ -127,6 +128,8 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
     const buildingTypeName = property.building_type ? buildingTypeLabel[property.building_type] || property.building_type : '建物種別不明';
 
 
+    const genderRestrictionLabel = getGenderRestrictionLabel(property.gender_restriction);
+
     return (
         <div className="min-h-screen bg-background pb-24 font-sans">
             {/* Header (Back & Actions) */}
@@ -153,6 +156,9 @@ export default function RoomDetailClient({ property, host, currentUser: initialU
                                 <span className="flex items-center gap-1"><MdLocationOn className="text-[#bf0000]" /> {area || 'エリア未設定'}</span>
                                 <span className="flex items-center gap-1"><MdTrain className="text-gray-400" /> {stationLabel}</span>
                                 <span className="flex items-center gap-1 bg-gray-100 px-2 rounded text-gray-600 border border-gray-200">{buildingTypeName}</span>
+                                {genderRestrictionLabel && (
+                                    <span className="flex items-center gap-1 bg-gray-100 px-2 rounded text-gray-600 border border-gray-200">{genderRestrictionLabel}</span>
+                                )}
                                 {property.updated_at && (
                                     <span className="text-xs font-normal text-gray-400 self-center ml-auto">
                                         最終更新: {new Date(property.updated_at).toLocaleDateString()}

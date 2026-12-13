@@ -55,6 +55,7 @@ export default async function ListingGalleryServer() {
                                 image={(!l.images || l.images.length === 0) ? 'bg-gray-200' : undefined}
                                 price={l.price}
                                 station={l.station_name ? `${l.station_name} ${l.minutes_to_station}分` : l.address}
+                                genderRestriction={l.gender_restriction}
                                 badges={l.amenities || []}
                                 title={l.title}
                                 description={l.description}

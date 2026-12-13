@@ -698,10 +698,8 @@ function HostPageContent() {
                                     image={images.length > 0 ? undefined : 'bg-gray-200'}
                                     price={form.rent}
                                     station={`${form.stationName} ${form.minutesToStation}分`}
-                                    badges={[
-                                        form.type === 'private' ? '個室' : form.type === 'semi' ? '半個室' : 'ドミトリー',
-                                        form.gender === 'female' ? '女性限定' : form.gender === 'male' ? '男性限定' : '性別不問'
-                                    ]}
+                                    genderRestriction={form.gender}
+                                    badges={[form.type === 'private' ? '個室' : form.type === 'semi' ? '半個室' : 'ドミトリー']}
                                     title={form.title}
                                     prefecture={form.prefecture}
                                     city={form.city}

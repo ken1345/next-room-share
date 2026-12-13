@@ -334,6 +334,7 @@ export default function AccountPage() {
                                             image={(!l.images || l.images.length === 0) ? 'bg-gray-200' : undefined}
                                             price={l.price}
                                             station={l.address ? l.address.split(' ')[0] : '駅指定なし'}
+                                            genderRestriction={l.gender_restriction}
                                             badges={l.amenities ? l.amenities.slice(0, 2) : []}
                                             title={l.title}
                                             viewCount={l.view_count || 0}
@@ -475,6 +476,7 @@ export default function AccountPage() {
                                             image={(!l.images || l.images.length === 0) ? 'bg-gray-200' : undefined}
                                             price={l.price}
                                             station={l.address ? l.address.split(' ')[0] : '駅指定なし'}
+                                            genderRestriction={l.gender_restriction}
                                             badges={l.amenities ? l.amenities.slice(0, 2) : []}
                                             title={l.title}
                                             description={l.description}

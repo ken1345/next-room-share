@@ -42,6 +42,7 @@ export type ListingRecord = {
     minutes_to_station?: number | null;
     address?: string | null;
     room_type?: string | null;
+    gender_restriction?: string | null;
     amenities?: string[] | null;
     images?: string[] | null;
     view_count?: number | null;

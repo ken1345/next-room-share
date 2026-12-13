@@ -3,6 +3,7 @@ import { MdTrain, MdVisibility, MdEmail, MdStar } from "react-icons/md";
 import Link from "next/link";
 
 import { getRoomUrl } from "@/lib/url-utils";
+import { getGenderRestrictionLabel } from '@/lib/listing-gender';
 import { isLittleServerListingPhoto, listingPhotosPending } from '@/lib/little-server-listing-photos';
 
 interface PhotoPropertyCardProps {
@@ -12,6 +13,7 @@ interface PhotoPropertyCardProps {
     price: string | number;
     station: string;
     badges: string[];
+    genderRestriction?: string | null;
     title: string;
     description?: string;
     viewCount?: number;
@@ -28,7 +30,9 @@ interface PhotoPropertyCardProps {
     createdAt?: string; // ISO string
 }
 
-export default function PhotoPropertyCard({ id, image, imageUrl, price, station, badges, title, description, viewCount, favoritesCount, inquiryCount, prefecture, city, slug, horizontal = false, equipment = [], personalEquipment = [], createdAt }: PhotoPropertyCardProps) {
+export default function PhotoPropertyCard({ id, image, imageUrl, price, station, badges, genderRestriction, title, description, viewCount, favoritesCount, inquiryCount, prefecture, city, slug, horizontal = false, equipment = [], personalEquipment = [], createdAt }: PhotoPropertyCardProps) {
+    const genderRestrictionLabel = getGenderRestrictionLabel(genderRestriction);
+    const amenityBadges = badges.filter(badge => badge !== genderRestrictionLabel);
     const photo = !listingPhotosPending || (imageUrl && isLittleServerListingPhoto(imageUrl)) ? imageUrl : undefined;
     // Format price: If raw value (>100), convert to Man-yen units (e.g. 12000 -> 1.2)
     // If small value (<100), assume already formatted.
@@ -81,29 +85,34 @@ export default function PhotoPropertyCard({ id, image, imageUrl, price, station,
                 {/* Header Row: Badges and Stats (Horizontal Only) */}
                 <div className="flex justify-between items-start mb-1">
                     <div className="flex gap-1 flex-wrap">
+                        {genderRestrictionLabel && (
+                            <span className="text-[10px] font-bold bg-gray-100 text-gray-800 px-2 py-0.5 rounded border border-gray-200">
+                                {genderRestrictionLabel}
+                            </span>
+                        )}
                         {horizontal ? (
                             // Horizontal: Max 5 + count
                             <>
-                                {badges.slice(0, 5).map((badge, i) => (
+                                {amenityBadges.slice(0, 5).map((badge, i) => (
                                     <span key={i} className="text-[10px] bg-gray-100 text-gray-800 px-2 py-0.5 rounded border border-gray-200">
                                         {badge}
                                     </span>
                                 ))}
-                                {badges.length > 5 && (
+                                {amenityBadges.length > 5 && (
                                     <span className="text-[10px] text-gray-500 px-1 py-0.5">
-                                        +{badges.length - 5}
+                                        +{amenityBadges.length - 5}
                                     </span>
                                 )}
                             </>
                         ) : (
                             // Vertical: Max 3 + "..."
                             <>
-                                {badges.slice(0, 3).map((badge, i) => (
+                                {amenityBadges.slice(0, 3).map((badge, i) => (
                                     <span key={i} className="text-[10px] bg-gray-100 text-gray-800 px-2 py-0.5 rounded border border-gray-200">
                                         {badge}
                                     </span>
                                 ))}
-                                {badges.length > 3 && (
+                                {amenityBadges.length > 3 && (
                                     <span className="text-[10px] text-gray-500 px-1 py-0.5 font-bold">
                                         ...
                                     </span>

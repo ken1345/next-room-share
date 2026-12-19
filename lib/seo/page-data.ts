@@ -468,7 +468,7 @@ export async function buildSeoPageData(kind: SeoPageKind, slug: string, featureS
     const searchParams = mergeSearchParams(entity.searchParams, feature?.searchParams);
     const totalCount = await fetchListingsCount(searchParams);
 
-    if (totalCount === 0) {
+    if (totalCount === 0 && searchParams.feature !== 'low-initial-cost') {
         notFound();
     }
 
@@ -488,8 +488,8 @@ export async function buildSeoPageData(kind: SeoPageKind, slug: string, featureS
         listings,
         totalCount,
         searchParams,
-        searchHref: feature?.searchHref ?? toSearchHref(searchParams),
-        robots: { index: true, follow: true },
+        searchHref: toSearchHref(searchParams),
+        robots: { index: totalCount > 0, follow: true },
         relatedSections: await buildRelatedSections(entity, featureSlug),
     };
 }

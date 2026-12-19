@@ -305,10 +305,14 @@ export default function SearchClient({ listings, totalCount }: SearchClientProps
                             <div className="bg-red-50 border border-red-100 text-[#bf0000] px-4 py-3 rounded-xl mb-6 flex items-center justify-between">
                                 <span className="font-bold flex items-center gap-2">
                                     <MdCheck />
-                                    {featureParam === 'pet' && 'ペット相談可の物件'}
+                                    {(featureParam === 'pet' || featureParam === 'pet-friendly') && 'ペット相談可の物件'}
                                     {featureParam === 'wifi' && '高速ネット（光回線）あり'}
-                                    {featureParam === 'foreigner' && '外国人歓迎の物件'}
+                                    {(featureParam === 'foreigner' || featureParam === 'foreigners-welcome') && '外国人歓迎の物件'}
                                     {featureParam === 'female' && '女性専用・女性限定'}
+                                    {featureParam === 'private-room' && '個室あり'}
+                                    {featureParam === 'furnished' && '家具家電付き'}
+                                    {featureParam === 'work-from-home' && '在宅ワーク向き'}
+                                    {featureParam === 'low-initial-cost' && '初期費用を抑えやすい（初期費用・敷金・礼金・デポジットのいずれかが無料などの記載あり）'}
                                     {featureParam === 'cheap' && '家賃3万円以下の格安物件'}
                                     {featureParam === 'diy' && 'DIY可・改装可能な物件'}
                                     {featureParam === 'gamer' && 'ゲーマー向け（高速回線・防音）'}

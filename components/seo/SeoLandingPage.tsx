@@ -56,12 +56,15 @@ export default function SeoLandingPage({ data }: SeoLandingPageProps) {
                     <div>
                         <h2 className="section-title">物件一覧</h2>
                         <p className="mt-2 text-sm text-stone-600">
-                            固定URLのテーマに沿った募集を新着順で表示しています。
+                            {data.searchParams.feature === 'low-initial-cost'
+                                ? '募集タイトルや説明に「初期費用無料」「敷金なし」「礼金不要」「デポジット0円」などの記載がある物件を表示しています。入居時の総額は募集者にご確認ください。'
+                                : '固定URLのテーマに沿った募集を新着順で表示しています。'}
                         </p>
                     </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-6">
+                    {data.totalCount === 0 && <p>現在、この条件に合う募集はありません。</p>}
                     {data.listings.map((listing) => (
                         <PhotoPropertyCard
                             key={listing.id}

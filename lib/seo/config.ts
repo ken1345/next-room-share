@@ -7,7 +7,6 @@ export type SeoFeatureConfig = {
     label: string;
     shortLabel: string;
     searchParams: Partial<SearchParams>;
-    searchHref: string;
     introFocus: string;
     faqTip: string;
 };
@@ -54,7 +53,6 @@ export const SEO_FEATURES: SeoFeatureConfig[] = [
         label: '女性専用の',
         shortLabel: '女性専用',
         searchParams: { feature: 'female' },
-        searchHref: '/search?feature=female',
         introFocus: 'セキュリティや生活動線を重視しながら、落ち着いて住まいを探したい方',
         faqTip: '女性専用物件では、共用部の管理体制や入居条件も確認しておくと安心です。',
     },
@@ -63,7 +61,6 @@ export const SEO_FEATURES: SeoFeatureConfig[] = [
         label: 'ペット相談可の',
         shortLabel: 'ペット可',
         searchParams: { feature: 'pet-friendly' },
-        searchHref: '/search?feature=pet',
         introFocus: '大切なペットと一緒に暮らせる住まいを探したい方',
         faqTip: 'ペット可の募集でも、頭数や種類、共用部の利用ルールは物件ごとに異なります。',
     },
@@ -72,7 +69,6 @@ export const SEO_FEATURES: SeoFeatureConfig[] = [
         label: '外国人歓迎の',
         shortLabel: '外国人歓迎',
         searchParams: { feature: 'foreigners-welcome' },
-        searchHref: '/search?feature=foreigner',
         introFocus: '国際交流しやすい環境や多様な入居者層を重視したい方',
         faqTip: '外国人歓迎の募集では、入居時の必要書類や言語サポートの有無も見ておきましょう。',
     },
@@ -81,7 +77,6 @@ export const SEO_FEATURES: SeoFeatureConfig[] = [
         label: '初期費用を抑えやすい',
         shortLabel: '初期費用を抑えやすい',
         searchParams: { feature: 'low-initial-cost' },
-        searchHref: '/search?feature=cheap',
         introFocus: '引っ越し費用をできるだけ抑えて、新生活を始めたい方',
         faqTip: '家賃が安くても、デポジットや共益費を含めた総額で比較するのがおすすめです。',
     },
@@ -90,7 +85,6 @@ export const SEO_FEATURES: SeoFeatureConfig[] = [
         label: '個室ありの',
         shortLabel: '個室あり',
         searchParams: { feature: 'private-room' },
-        searchHref: '/search?types=%E5%80%8B%E5%AE%A4',
         introFocus: 'プライバシーを確保しつつ、共用部も活用したい方',
         faqTip: '個室ありの募集では、鍵の有無や広さ、収納量まで見ておくと住みやすさが変わります。',
     },
@@ -99,7 +93,6 @@ export const SEO_FEATURES: SeoFeatureConfig[] = [
         label: '家具家電付きの',
         shortLabel: '家具家電付き',
         searchParams: { feature: 'furnished' },
-        searchHref: '/search?equipment=%E5%86%B7%E8%94%B5%E5%BA%AB,%E9%9B%BB%E5%AD%90%E3%83%AC%E3%83%B3%E3%82%B8,%E3%82%A8%E3%82%A2%E3%82%B3%E3%83%B3',
         introFocus: 'すぐに入居しやすい、生活の立ち上がりが早い住まいを探したい方',
         faqTip: '家具家電付きの募集は、利用できる設備の範囲や故障時の対応も確認しておくと安心です。',
     },
@@ -108,7 +101,6 @@ export const SEO_FEATURES: SeoFeatureConfig[] = [
         label: '在宅ワーク向きの',
         shortLabel: '在宅ワーク向き',
         searchParams: { feature: 'work-from-home' },
-        searchHref: '/search?feature=wifi',
         introFocus: '通信環境や部屋の使いやすさを重視して働ける住まいを探したい方',
         faqTip: '在宅ワーク向きの募集は、回線環境だけでなく生活音や共用部のルールもチェックしたいポイントです。',
     },

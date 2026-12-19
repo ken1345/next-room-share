@@ -54,6 +54,14 @@ export type ListingRecord = {
     city?: string | null;
 };
 
+const cheapRentLimit = 30000;
+// Match the same explicit fee waivers in both storage backends.
+const initialCostTerms = ['初期費用', '敷金', '礼金', 'デポジット']
+    .flatMap(cost => ['無料', '不要', 'なし', '無し', 'ゼロ', '0円', '０円'].map(value => cost + value));
+const initialCostFilter = initialCostTerms.flatMap(term =>
+    ['title.like.%' + term + '%', 'description.like.%' + term + '%']
+).join(',');
+
 function applyFeatureFilter(query: ReturnType<typeof buildListingsQuery>, feature: string) {
     if (feature === 'pet' || feature === 'pet-friendly') {
         return query.contains('amenities', ['ペット相談可']);
@@ -71,8 +79,12 @@ function applyFeatureFilter(query: ReturnType<typeof buildListingsQuery>, featur
         return query.eq('gender_restriction', 'female');
     }
 
-    if (feature === 'cheap' || feature === 'low-initial-cost') {
-        return query.lte('price', 50000);
+    if (feature === 'cheap') {
+        return query.lte('price', cheapRentLimit);
+    }
+
+    if (feature === 'low-initial-cost') {
+        return query.or(initialCostFilter);
     }
 
     if (feature === 'private-room') {
@@ -242,7 +254,9 @@ function matchesLittleServerFeature(listing: LittleServerListing, feature?: stri
         case 'wifi': case 'gamer': return hasFiber;
         case 'foreigner': case 'foreigners-welcome': return amenities.includes('外国人歓迎');
         case 'female': return listing.gender_restriction === 'female';
-        case 'cheap': case 'low-initial-cost': return listing.price <= 50000;
+        case 'cheap': return listing.price <= cheapRentLimit;
+        case 'low-initial-cost':
+            return initialCostTerms.some(term => listing.title?.includes(term) || listing.description?.includes(term));
         case 'private-room': return listing.room_type === 'private';
         case 'furnished': return ['冷蔵庫', '電子レンジ', 'エアコン', 'ベッド'].some(item => equipment.includes(item));
         case 'work-from-home': return hasFiber || ['Wifi', 'デスク', 'エアコン'].some(item => equipment.includes(item));

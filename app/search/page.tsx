@@ -14,7 +14,7 @@ const FEATURE_LABELS: Record<string, string> = {
     foreigner: '外国人歓迎',
     'foreigners-welcome': '外国人歓迎',
     female: '女性専用',
-    cheap: '初期費用を抑えやすい',
+    cheap: '家賃3万円以下',
     'low-initial-cost': '初期費用を抑えやすい',
     'private-room': '個室あり',
     furnished: '家具家電付き',
